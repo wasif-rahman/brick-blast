@@ -25,10 +25,10 @@ public final class ThemeHelper {
     @StyleRes
     public static int styleFor(String key) {
         switch (key) {
+            case OLIVE: return R.style.Theme_BrickBlast;
             case SAGE:  return R.style.Theme_BrickBlast_Sage;
             case SAND:  return R.style.Theme_BrickBlast_Sand;
-            case NIGHT: return R.style.Theme_BrickBlast_Night;
-            default:    return R.style.Theme_BrickBlast;      // Olive
+            default:    return R.style.Theme_BrickBlast_Night;   // Night is the default
         }
     }
 

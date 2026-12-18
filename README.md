@@ -45,10 +45,10 @@
 - **Profile (Firestore CRUD):** profile created on sign-up, shown live, nickname editable, and deletable.
 - **Feedback (Realtime Database):** a star rating and message saved under `feedback/`.
 - **Themes:** 4 colour themes chosen in Settings and saved in SharedPreferences:
-  - **Olive** (default): light cream with olive green
+  - **Night** (default): dark olive
+  - **Olive**: light cream with olive green
   - **Sage**: cool, misty green
   - **Sand**: warm beige with terracotta
-  - **Night**: dark olive
 - **Design:**
   - minimal Material 3 look with the bundled **Poppins** font
   - Material vector icons

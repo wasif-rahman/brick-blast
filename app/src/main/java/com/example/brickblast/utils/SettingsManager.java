@@ -36,9 +36,9 @@ public class SettingsManager {
         preferences.edit().putBoolean(KEY_VIBRATION, on).apply();
     }
 
-    /** Colour theme: "olive" (default), "sage", "sand" or "night" (see ThemeHelper). */
+    /** Colour theme: "night" (default), "olive", "sage" or "sand" (see ThemeHelper). */
     public String getTheme() {
-        return preferences.getString(KEY_THEME, ThemeHelper.OLIVE);
+        return preferences.getString(KEY_THEME, ThemeHelper.NIGHT);
     }
 
     public void setTheme(String theme) {

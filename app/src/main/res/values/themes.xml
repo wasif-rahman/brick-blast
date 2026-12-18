@@ -69,7 +69,7 @@
         <item name="materialAlertDialogTheme">@style/AppDialog</item>
     </style>
 
-    <!-- The 4 themes the player can pick in Settings (ThemeHelper / BaseActivity apply them). -->
+    <!-- The 4 themes the player can pick in Settings (ThemeHelper / BaseActivity apply them). Night is the default. -->
     <style name="Theme.BrickBlast" parent="Base.Theme.BrickBlast">
         <!-- Olive (default): light cream with olive green -->
         <item name="bb_bg">@color/olive_bg</item>
