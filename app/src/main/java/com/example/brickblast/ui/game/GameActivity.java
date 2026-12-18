@@ -460,7 +460,10 @@ public class GameActivity extends BaseActivity {
         float x = boardPos[0] - layerPos[0] + binding.boardView.getPaddingLeft() + (col + 0.5f) * cellSize;
         float y = boardPos[1] - layerPos[1] + binding.boardView.getPaddingTop() + row * cellSize;
 
-        binding.dragLayer.addView(popup);
+        // WRAP_CONTENT is important: without it a FrameLayout child fills the whole screen,
+        // and the label's background would cover the game like a big dark panel.
+        binding.dragLayer.addView(popup, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT));
         popup.post(() -> {
             popup.setX(x - popup.getWidth() / 2f);
             popup.setY(y - popup.getHeight() / 2f);
