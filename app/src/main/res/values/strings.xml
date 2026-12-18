@@ -164,4 +164,8 @@
     <string name="theme_sage">Sage</string>
     <string name="theme_sand">Sand</string>
     <string name="theme_night">Night</string>
+    <string name="leave_title">Leave this game?</string>
+    <string name="leave_message">Your current score will be lost.</string>
+    <string name="leave">Leave</string>
+    <string name="keep_playing">Keep playing</string>
 </resources>

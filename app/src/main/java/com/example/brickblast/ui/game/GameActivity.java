@@ -7,6 +7,8 @@ import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Rect;
+import android.os.Build;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.util.TypedValue;
@@ -19,6 +21,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 
 import com.example.brickblast.ui.BaseActivity;
+import androidx.activity.OnBackPressedCallback;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 
@@ -33,6 +36,8 @@ import com.example.brickblast.utils.SettingsManager;
 import com.example.brickblast.utils.SoundManager;
 import com.example.brickblast.utils.VibrationHelper;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import java.util.List;
+import java.util.ArrayList;
 
 /**
  * The game screen.
@@ -99,6 +104,16 @@ public class GameActivity extends BaseActivity {
             setupSlotTouch(i);
         }
 
+        protectTrayFromBackGesture();
+
+        // BACK (gesture or button): ask first, so a game is never lost by accident
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                confirmLeave();
+            }
+        });
+
         updateScoreUI(false);
         // Wait until the layout is measured so we know the slot sizes, then draw the pieces
         binding.getRoot().post(this::renderTray);
@@ -115,7 +130,7 @@ public class GameActivity extends BaseActivity {
     // =====================================================================
 
     private void setupTopBar() {
-        binding.btnBack.setOnClickListener(v -> finish());
+        binding.btnBack.setOnClickListener(v -> confirmLeave());
 
         binding.btnSound.setOnClickListener(v -> {
             settings.setSoundOn(!settings.isSoundOn());
@@ -137,6 +152,34 @@ public class GameActivity extends BaseActivity {
                         .show());
 
         updateToggleIcons();
+    }
+
+    /** Leave straight away if nothing was played yet, otherwise ask first. */
+    private void confirmLeave() {
+        if (gameLogic.getMovesMade() == 0 || gameOverShown) {
+            finish();
+            return;
+        }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.leave_title)
+                .setMessage(R.string.leave_message)
+                .setNegativeButton(R.string.keep_playing, null)
+                .setPositiveButton(R.string.leave, (d, w) -> finish())
+                .show();
+    }
+
+    /**
+     * On gesture navigation, swiping in from the left/right screen edge means "Back".
+     * The tray pieces sit near those edges, so starting a drag there could close the game.
+     * We tell Android not to use edge-swipes as Back over the tray (Android 10+).
+     */
+    private void protectTrayFromBackGesture() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return;
+        binding.tray.addOnLayoutChangeListener((v, left, top, right, bottom, oldL, oldT, oldR, oldB) -> {
+            List<Rect> rects = new ArrayList<>();
+            rects.add(new Rect(0, 0, v.getWidth(), v.getHeight()));
+            v.setSystemGestureExclusionRects(rects);
+        });
     }
 
     private void updateToggleIcons() {

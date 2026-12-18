@@ -50,7 +50,9 @@
         <!-- 5-6. Game and Game Over -->
         <activity
             android:name=".ui.game.GameActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|fontScale|density"
             android:exported="false"
+            android:launchMode="singleTop"
             android:screenOrientation="portrait" />
         <activity
             android:name=".ui.game.GameOverActivity"

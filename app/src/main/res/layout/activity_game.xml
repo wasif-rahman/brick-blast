@@ -147,6 +147,7 @@
 
         <!-- Tray with the 3 pieces -->
         <LinearLayout
+            android:id="@+id/tray"
             android:layout_width="match_parent"
             android:layout_height="130dp"
             android:background="@drawable/bg_tray"
