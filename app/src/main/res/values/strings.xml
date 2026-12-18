@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Brick Blast</string>
+    <string name="game_title">BLOCK PUZZLE</string>
+    <string name="subtitle">Brick Blast Edition</string>
+
+    <!-- Home Screen -->
+    <string name="btn_play_game">PLAY GAME</string>
+    <string name="btn_how_to_play">HOW TO PLAY</string>
+    <string name="high_score_label">BEST SCORE</string>
+    <string name="current_score_label">SCORE</string>
+
+    <!-- Game Screen -->
+    <string name="restart">Restart</string>
+    <string name="available_blocks_title">Shapes</string>
+
+    <!-- Instructions Screen -->
+    <string name="instructions_title">How To Play</string>
+    <string name="btn_back">Back</string>
+
+    <string name="rule_1_title">1. Drag &amp; Place Blocks</string>
+    <string name="rule_1_desc">Drag the available block shapes from the bottom tray and place them onto the 8x8 grid.</string>
+
+    <string name="rule_2_title">2. Complete Rows &amp; Columns</string>
+    <string name="rule_2_desc">Fill full horizontal rows or vertical columns to clear blocks and earn points.</string>
+
+    <string name="rule_3_title">3. Earn High Scores</string>
+    <string name="rule_3_desc">Clear multiple lines at once to gain bonus combo points and set new high records!</string>
+
+    <string name="rule_4_title">4. Game Over Condition</string>
+    <string name="rule_4_desc">The game ends when there is no remaining space on the 8x8 board for any of the available shapes.</string>
+
+    <!-- Game Over Screen -->
+    <string name="game_over_title">GAME OVER</string>
+    <string name="final_score_label">Final Score</string>
+    <string name="best_score_label">Best Score</string>
+    <string name="new_high_score">NEW HIGH SCORE!</string>
+    <string name="btn_play_again">PLAY AGAIN</string>
+    <string name="btn_home">MAIN MENU</string>
+</resources>

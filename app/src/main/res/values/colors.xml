@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark modern theme colors -->
+    <color name="bg_dark">#121226</color>
+    <color name="bg_card">#1E1E3F</color>
+    <color name="bg_board">#181832</color>
+    <color name="cell_empty">#282850</color>
+    <color name="cell_border">#383868</color>
+
+    <!-- Accent colors -->
+    <color name="purple_primary">#6C5CE7</color>
+    <color name="purple_dark">#4834D4</color>
+    <color name="teal_accent">#00CEC9</color>
+    <color name="yellow_accent">#FDCB6E</color>
+    <color name="coral_accent">#FF7675</color>
+    <color name="green_accent">#00B894</color>
+    <color name="pink_accent">#E84393</color>
+    <color name="blue_accent">#0984E3</color>
+
+    <!-- UI text and buttons -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B2BEC3</color>
+    <color name="text_gold">#FFEAA7</color>
+    <color name="btn_play_bg">#6C5CE7</color>
+    <color name="btn_how_bg">#00CEC9</color>
+    <color name="btn_restart_bg">#FF7675</color>
+</resources>

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Top Spacing -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- App Icon / Game Banner -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="BLOCK PUZZLE"
+        android:textColor="@color/text_primary"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.05" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/subtitle"
+        android:textColor="@color/teal_accent"
+        android:textSize="16sp"
+        android:textStyle="italic" />
+
+    <!-- Decorative Block Grid Graphic -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:background="@drawable/bg_card_rounded"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <View
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="3dp"
+                android:background="@drawable/block_purple" />
+            <View
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="3dp"
+                android:background="@drawable/block_purple" />
+            <View
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="3dp"
+                android:background="@drawable/block_yellow" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <View
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="3dp"
+                android:background="@drawable/block_blue" />
+            <View
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="3dp"
+                android:background="@drawable/block_green" />
+            <View
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="3dp"
+                android:background="@drawable/block_yellow" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <View
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="3dp"
+                android:background="@drawable/block_blue" />
+            <View
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="3dp"
+                android:background="@drawable/block_orange" />
+            <View
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_margin="3dp"
+                android:background="@drawable/block_orange" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Best Score Display Card -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_card_rounded"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/high_score_label"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_home_high_score"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="0"
+            android:textColor="@color/text_gold"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Spacing -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Action Buttons -->
+    <android.widget.Button
+        android:id="@+id/btn_play"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_btn_primary"
+        android:text="@string/btn_play_game"
+        android:textColor="@color/text_primary"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <android.widget.Button
+        android:id="@+id/btn_instructions"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_btn_secondary"
+        android:text="@string/btn_how_to_play"
+        android:textColor="@color/bg_dark"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
