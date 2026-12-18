@@ -1,27 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Dark modern theme colors -->
-    <color name="bg_dark">#121226</color>
-    <color name="bg_card">#1E1E3F</color>
-    <color name="bg_board">#181832</color>
-    <color name="cell_empty">#282850</color>
-    <color name="cell_border">#383868</color>
+    <!-- Backgrounds (deep night-blue theme) -->
+    <color name="bg_dark">#0E0B26</color>
+    <color name="bg_mid">#1A1446</color>
+    <color name="bg_card">#1F1A4D</color>
+    <color name="bg_card_stroke">#2E2870</color>
+    <color name="bg_board">#15123A</color>
 
-    <!-- Accent colors -->
-    <color name="purple_primary">#6C5CE7</color>
-    <color name="purple_dark">#4834D4</color>
-    <color name="teal_accent">#00CEC9</color>
-    <color name="yellow_accent">#FDCB6E</color>
-    <color name="coral_accent">#FF7675</color>
-    <color name="green_accent">#00B894</color>
-    <color name="pink_accent">#E84393</color>
-    <color name="blue_accent">#0984E3</color>
+    <!-- Accent colours -->
+    <color name="purple_primary">#7C6CFF</color>
+    <color name="purple_dark">#5B4BE0</color>
+    <color name="teal_accent">#22D3EE</color>
+    <color name="yellow_accent">#FFD43B</color>
+    <color name="coral_accent">#FF5C8A</color>
+    <color name="green_accent">#2ED47A</color>
+    <color name="orange_accent">#FF9F43</color>
 
-    <!-- UI text and buttons -->
+    <!-- Text -->
     <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#B2BEC3</color>
-    <color name="text_gold">#FFEAA7</color>
-    <color name="btn_play_bg">#6C5CE7</color>
-    <color name="btn_how_bg">#00CEC9</color>
-    <color name="btn_restart_bg">#FF7675</color>
+    <color name="text_secondary">#A8A6D6</color>
+    <color name="text_gold">#FFD43B</color>
 </resources>

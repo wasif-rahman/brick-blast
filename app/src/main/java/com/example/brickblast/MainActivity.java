@@ -7,6 +7,9 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.brickblast.utils.InsetsHelper;
+import com.example.brickblast.utils.ScoreManager;
+
 public class MainActivity extends AppCompatActivity {
 
     private TextView tvHighScore;
@@ -16,34 +19,21 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        InsetsHelper.applySystemBarPadding(((android.view.ViewGroup) findViewById(android.R.id.content)).getChildAt(0));
 
         scoreManager = new ScoreManager(this);
-
         tvHighScore = findViewById(R.id.tv_home_high_score);
         Button btnPlay = findViewById(R.id.btn_play);
         Button btnInstructions = findViewById(R.id.btn_instructions);
 
-        btnPlay.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, GameActivity.class);
-            startActivity(intent);
-        });
-
-        btnInstructions.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, InstructionsActivity.class);
-            startActivity(intent);
-        });
-
-        updateHighScoreDisplay();
+        btnPlay.setOnClickListener(v -> startActivity(new Intent(this, GameActivity.class)));
+        btnInstructions.setOnClickListener(v -> startActivity(new Intent(this, InstructionsActivity.class)));
     }
 
+    /** onResume runs every time the screen comes back, so the best score is always fresh. */
     @Override
     protected void onResume() {
         super.onResume();
-        updateHighScoreDisplay();
-    }
-
-    private void updateHighScoreDisplay() {
-        int highScore = scoreManager.getHighScore();
-        tvHighScore.setText(String.valueOf(highScore));
+        tvHighScore.setText(String.valueOf(scoreManager.getHighScore()));
     }
 }

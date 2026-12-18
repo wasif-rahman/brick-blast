@@ -1,460 +1,484 @@
 package com.example.brickblast;
 
-import android.content.ClipData;
+import android.animation.ValueAnimator;
+import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
-import android.view.DragEvent;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
-import android.widget.Button;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
-import android.widget.GridLayout;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
-import java.util.List;
+import com.example.brickblast.databinding.ActivityGameBinding;
+import com.example.brickblast.game.BlockView;
+import com.example.brickblast.game.GameLogic;
+import com.example.brickblast.model.Block;
+import com.example.brickblast.model.MoveResult;
+import com.example.brickblast.utils.InsetsHelper;
+import com.example.brickblast.utils.ScoreManager;
+import com.example.brickblast.utils.SettingsManager;
+import com.example.brickblast.utils.SoundManager;
+import com.example.brickblast.utils.VibrationHelper;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+/**
+ * The game screen.
+ *
+ * VIEW BINDING: instead of calling findViewById() for every view, Android
+ * generates the class ActivityGameBinding from activity_game.xml. It has one
+ * field per view with an id (binding.boardView, binding.tvScore ...).
+ * It is type-safe (no casting) and null-safe (no wrong ids).
+ *
+ * DRAG AND DROP: when you touch a piece in the tray we create a full-size
+ * copy of it (the "floating piece") inside drag_layer. It follows your finger,
+ * a little ABOVE it so your finger does not hide it. The board shows a ghost
+ * of where it will land. When you lift your finger we place it, or fly it back.
+ */
 public class GameActivity extends AppCompatActivity {
 
-    private TextView tvScore;
-    private TextView tvHighScore;
-    private GridLayout gridBoard;
-    private FrameLayout slot1;
-    private FrameLayout slot2;
-    private FrameLayout slot3;
+    // Extras sent to GameOverActivity with putExtra()
+    public static final String EXTRA_SCORE = "extra_score";
+    public static final String EXTRA_LINES = "extra_lines";
+    public static final String EXTRA_BEST_COMBO = "extra_best_combo";
+    public static final String EXTRA_BEST_STREAK = "extra_best_streak";
+    public static final String EXTRA_MOVES = "extra_moves";
 
-    private ScoreManager scoreManager;
-    private SoundManager soundManager;
+    private ActivityGameBinding binding;
     private GameLogic gameLogic;
-    private View[][] cellViews;
+    private ScoreManager scoreManager;
+    private SettingsManager settings;
+    private SoundManager soundManager;
+    private VibrationHelper vibration;
 
-    private int selectedShapeIndex = -1;
+    private BlockView[] trayViews;
+    private FrameLayout[] traySlots;
+
+    // ---- Drag state ----
+    private int draggingIndex = -1;       // which piece (0..2) is being dragged, -1 = none
+    private BlockView floatingPiece;      // the full-size copy that follows the finger
+    private int targetRow = -1;           // board square under the piece's top-left corner
+    private int targetCol = -1;
+    private boolean targetValid = false;
+
+    private int displayedScore = 0;
+    private boolean gameOverShown = false;
+    private final Runnable gameOverRunnable = this::triggerGameOver;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_game);
+        binding = ActivityGameBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        InsetsHelper.applySystemBarPadding(binding.getRoot());
 
-        scoreManager = new ScoreManager(this);
-        soundManager = new SoundManager();
         gameLogic = new GameLogic();
-        cellViews = new View[GameLogic.GRID_SIZE][GameLogic.GRID_SIZE];
+        scoreManager = new ScoreManager(this);
+        settings = new SettingsManager(this);
+        soundManager = new SoundManager(this);
+        vibration = new VibrationHelper(this);
 
-        tvScore = findViewById(R.id.tv_score);
-        tvHighScore = findViewById(R.id.tv_high_score);
-        gridBoard = findViewById(R.id.grid_board);
-        slot1 = findViewById(R.id.slot_block_1);
-        slot2 = findViewById(R.id.slot_block_2);
-        slot3 = findViewById(R.id.slot_block_3);
-        Button btnRestart = findViewById(R.id.btn_restart);
+        binding.boardView.setGameLogic(gameLogic);
+        trayViews = new BlockView[]{binding.blockView1, binding.blockView2, binding.blockView3};
+        traySlots = new FrameLayout[]{binding.slot1, binding.slot2, binding.slot3};
 
-        btnRestart.setOnClickListener(v -> restartGame());
+        setupTopBar();
+        for (int i = 0; i < traySlots.length; i++) {
+            setupSlotTouch(i);
+        }
 
-        setupTraySlotListeners();
-        setupBoardUI();
-        updateBoardGridUI();
-        renderBlockTray();
-        updateScoresUI();
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        updateScoresUI();
+        updateScoreUI(false);
+        // Wait until the layout is measured so we know the slot sizes, then draw the pieces
+        binding.getRoot().post(this::renderTray);
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (soundManager != null) {
-            soundManager.release();
-        }
+        soundManager.release();
     }
 
-    private void setupBoardUI() {
-        gridBoard.removeAllViews();
-        gridBoard.setRowCount(GameLogic.GRID_SIZE);
-        gridBoard.setColumnCount(GameLogic.GRID_SIZE);
+    // =====================================================================
+    //  Top bar buttons
+    // =====================================================================
 
-        gridBoard.post(() -> {
-            int boardWidth = gridBoard.getWidth();
-            if (boardWidth <= 0) {
-                boardWidth = getResources().getDisplayMetrics().widthPixels - 96;
-            }
-            int totalMargins = GameLogic.GRID_SIZE * 6; // 3px left + 3px right per cell
-            int cellSize = Math.max(40, (boardWidth - totalMargins) / GameLogic.GRID_SIZE);
+    private void setupTopBar() {
+        binding.btnBack.setOnClickListener(v -> finish());
 
-            for (int r = 0; r < GameLogic.GRID_SIZE; r++) {
-                for (int c = 0; c < GameLogic.GRID_SIZE; c++) {
-                    final int row = r;
-                    final int col = c;
-
-                    View cellView = new View(GameActivity.this);
-                    GridLayout.LayoutParams params = new GridLayout.LayoutParams(
-                            GridLayout.spec(row, 1, 1f),
-                            GridLayout.spec(col, 1, 1f)
-                    );
-                    params.width = cellSize;
-                    params.height = cellSize;
-                    params.setMargins(3, 3, 3, 3);
-                    cellView.setLayoutParams(params);
-                    cellView.setBackgroundResource(R.drawable.bg_cell_empty);
-
-                    cellView.setOnClickListener(v -> onCellClicked(row, col));
-
-                    cellViews[row][col] = cellView;
-                    gridBoard.addView(cellView);
-                }
-            }
-            updateBoardGridUI();
+        binding.btnSound.setOnClickListener(v -> {
+            settings.setSoundOn(!settings.isSoundOn());
+            updateToggleIcons();
         });
 
-        // Attach board-level OnDragListener for precise touch-to-grid mapping and ghost previews
-        gridBoard.setOnDragListener((v, event) -> {
-            int action = event.getAction();
-            int draggedShapeIndex = -1;
-            if (event.getLocalState() instanceof Integer) {
-                draggedShapeIndex = (Integer) event.getLocalState();
-            }
-
-            float x = event.getX();
-            float y = event.getY();
-
-            int boardW = gridBoard.getWidth();
-            int boardH = gridBoard.getHeight();
-
-            if (boardW <= 0 || boardH <= 0) {
-                return false;
-            }
-
-            float cellW = (float) boardW / GameLogic.GRID_SIZE;
-            float cellH = (float) boardH / GameLogic.GRID_SIZE;
-
-            int hoverCol = (int) (x / cellW);
-            int hoverRow = (int) (y / cellH);
-
-            List<Block> shapes = gameLogic.getCurrentShapes();
-            Block draggedBlock = (draggedShapeIndex >= 0 && draggedShapeIndex < shapes.size()) ? shapes.get(draggedShapeIndex) : null;
-
-            int anchorRow = hoverRow;
-            int anchorCol = hoverCol;
-            if (draggedBlock != null) {
-                anchorRow = hoverRow - (draggedBlock.getRows() / 2);
-                anchorCol = hoverCol - (draggedBlock.getCols() / 2);
-            }
-
-            switch (action) {
-                case DragEvent.ACTION_DRAG_STARTED:
-                    return true;
-
-                case DragEvent.ACTION_DRAG_ENTERED:
-                case DragEvent.ACTION_DRAG_LOCATION:
-                    if (draggedShapeIndex != -1 && draggedBlock != null) {
-                        showDragPreview(draggedShapeIndex, anchorRow, anchorCol);
-                    }
-                    return true;
-
-                case DragEvent.ACTION_DRAG_EXITED:
-                    clearDragPreview();
-                    return true;
-
-                case DragEvent.ACTION_DROP:
-                    clearDragPreview();
-                    if (draggedShapeIndex != -1 && draggedBlock != null) {
-                        boolean success = gameLogic.placeBlock(draggedShapeIndex, anchorRow, anchorCol);
-                        if (success) {
-                            selectedShapeIndex = -1;
-                            soundManager.playPlaceSound();
-                            animateAndClearLines(() -> {
-                                updateBoardGridUI();
-                                renderBlockTray();
-                                updateScoresUI();
-
-                                if (gameLogic.isGameOver()) {
-                                    triggerGameOver();
-                                }
-                            });
-                        } else {
-                            Toast.makeText(GameActivity.this, "Cannot place block here!", Toast.LENGTH_SHORT).show();
-                        }
-                    }
-                    return true;
-
-                case DragEvent.ACTION_DRAG_ENDED:
-                    clearDragPreview();
-                    return true;
-
-                default:
-                    break;
-            }
-            return false;
+        binding.btnVibration.setOnClickListener(v -> {
+            settings.setVibrationOn(!settings.isVibrationOn());
+            updateToggleIcons();
+            vibration.medium();   // tiny buzz so the player feels it is ON
         });
+
+        binding.btnRestart.setOnClickListener(v ->
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle(R.string.restart_title)
+                        .setMessage(R.string.restart_message)
+                        .setNegativeButton(R.string.cancel, null)
+                        .setPositiveButton(R.string.restart, (d, w) -> restartGame())
+                        .show());
+
+        updateToggleIcons();
     }
 
-    private void setupTraySlotListeners() {
-        setupSlotTouchAndClick(slot1, 0);
-        setupSlotTouchAndClick(slot2, 1);
-        setupSlotTouchAndClick(slot3, 2);
-    }
-
-    private void setupSlotTouchAndClick(FrameLayout slot, int shapeIndex) {
-        slot.setOnClickListener(v -> selectShape(shapeIndex));
-
-        slot.setOnTouchListener((v, event) -> {
-            if (event.getAction() == MotionEvent.ACTION_DOWN) {
-                List<Block> shapes = gameLogic.getCurrentShapes();
-                if (shapeIndex < shapes.size()) {
-                    Block block = shapes.get(shapeIndex);
-                    if (block != null && !block.isUsed()) {
-                        selectShape(shapeIndex);
-                        ClipData data = ClipData.newPlainText("shapeIndex", String.valueOf(shapeIndex));
-                        View.DragShadowBuilder shadowBuilder = new View.DragShadowBuilder(v);
-                        v.startDragAndDrop(data, shadowBuilder, shapeIndex, 0);
-                        return true;
-                    }
-                }
-            }
-            return false;
-        });
-    }
-
-    private void selectShape(int index) {
-        List<Block> shapes = gameLogic.getCurrentShapes();
-        if (index < 0 || index >= shapes.size()) {
-            return;
-        }
-
-        Block selectedBlock = shapes.get(index);
-        if (selectedBlock == null || selectedBlock.isUsed()) {
-            Toast.makeText(this, "This shape has already been placed!", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (selectedShapeIndex == index) {
-            selectedShapeIndex = -1;
-        } else {
-            selectedShapeIndex = index;
-        }
-
-        updateTraySlotHighlights();
-    }
-
-    private void onCellClicked(int row, int col) {
-        if (selectedShapeIndex == -1) {
-            Toast.makeText(this, "Tap or drag a shape below to select it first!", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        boolean success = gameLogic.placeBlock(selectedShapeIndex, row, col);
-
-        if (success) {
-            selectedShapeIndex = -1;
-            soundManager.playPlaceSound();
-            animateAndClearLines(() -> {
-                updateBoardGridUI();
-                renderBlockTray();
-                updateScoresUI();
-
-                if (gameLogic.isGameOver()) {
-                    triggerGameOver();
-                }
-            });
-        } else {
-            Toast.makeText(this, "Cannot place block here! Out of bounds or space occupied.", Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    private void animateAndClearLines(Runnable onComplete) {
-        List<Integer> fullRows = gameLogic.getCompletedRows();
-        List<Integer> fullCols = gameLogic.getCompletedColumns();
-
-        if (fullRows.isEmpty() && fullCols.isEmpty()) {
-            gameLogic.clearCompletedLines();
-            onComplete.run();
-            return;
-        }
-
-        // Play line clear success sound tone
-        soundManager.playClearSound();
-
-        // Flash completed rows and columns with clearing animation
-        for (int r : fullRows) {
-            for (int c = 0; c < GameLogic.GRID_SIZE; c++) {
-                if (cellViews[r][c] != null) {
-                    cellViews[r][c].setBackgroundResource(R.drawable.bg_cell_clearing);
-                    cellViews[r][c].animate().scaleX(0.85f).scaleY(0.85f).setDuration(200);
-                }
-            }
-        }
-        for (int c : fullCols) {
-            for (int r = 0; r < GameLogic.GRID_SIZE; r++) {
-                if (cellViews[r][c] != null) {
-                    cellViews[r][c].setBackgroundResource(R.drawable.bg_cell_clearing);
-                    cellViews[r][c].animate().scaleX(0.85f).scaleY(0.85f).setDuration(200);
-                }
-            }
-        }
-
-        gridBoard.postDelayed(() -> {
-            for (int r : fullRows) {
-                for (int c = 0; c < GameLogic.GRID_SIZE; c++) {
-                    if (cellViews[r][c] != null) {
-                        cellViews[r][c].setScaleX(1.0f);
-                        cellViews[r][c].setScaleY(1.0f);
-                    }
-                }
-            }
-            for (int c : fullCols) {
-                for (int r = 0; r < GameLogic.GRID_SIZE; r++) {
-                    if (cellViews[r][c] != null) {
-                        cellViews[r][c].setScaleX(1.0f);
-                        cellViews[r][c].setScaleY(1.0f);
-                    }
-                }
-            }
-
-            gameLogic.clearCompletedLines();
-            onComplete.run();
-        }, 250);
-    }
-
-    private void showDragPreview(int shapeIndex, int startRow, int startCol) {
-        clearDragPreview();
-
-        List<Block> shapes = gameLogic.getCurrentShapes();
-        if (shapeIndex < 0 || shapeIndex >= shapes.size()) {
-            return;
-        }
-
-        Block block = shapes.get(shapeIndex);
-        if (block == null || block.isUsed()) {
-            return;
-        }
-
-        boolean isValid = gameLogic.canPlaceBlock(block, startRow, startCol);
-        int previewDrawable = isValid ? R.drawable.bg_cell_preview_valid : R.drawable.bg_cell_preview_invalid;
-
-        int[][] shape = block.getShape();
-        int rows = block.getRows();
-        int cols = block.getCols();
-
-        for (int r = 0; r < rows; r++) {
-            for (int c = 0; c < cols; c++) {
-                if (shape[r][c] != 0) {
-                    int targetRow = startRow + r;
-                    int targetCol = startCol + c;
-                    if (targetRow >= 0 && targetRow < GameLogic.GRID_SIZE && targetCol >= 0 && targetCol < GameLogic.GRID_SIZE) {
-                        if (cellViews[targetRow][targetCol] != null) {
-                            cellViews[targetRow][targetCol].setBackgroundResource(previewDrawable);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private void clearDragPreview() {
-        int[][] board = gameLogic.getBoard();
-        for (int r = 0; r < GameLogic.GRID_SIZE; r++) {
-            for (int c = 0; c < GameLogic.GRID_SIZE; c++) {
-                if (cellViews[r][c] != null) {
-                    int cellValue = board[r][c];
-                    if (cellValue != 0) {
-                        cellViews[r][c].setBackgroundResource(cellValue);
-                    } else {
-                        cellViews[r][c].setBackgroundResource(R.drawable.bg_cell_empty);
-                    }
-                }
-            }
-        }
-    }
-
-    private void renderBlockTray() {
-        List<Block> shapes = gameLogic.getCurrentShapes();
-        renderBlockInSlot(slot1, shapes.size() > 0 ? shapes.get(0) : null);
-        renderBlockInSlot(slot2, shapes.size() > 1 ? shapes.get(1) : null);
-        renderBlockInSlot(slot3, shapes.size() > 2 ? shapes.get(2) : null);
-
-        updateTraySlotHighlights();
-    }
-
-    private void updateTraySlotHighlights() {
-        slot1.setBackgroundResource(selectedShapeIndex == 0 ? R.drawable.bg_slot_selected : R.drawable.bg_slot_default);
-        slot2.setBackgroundResource(selectedShapeIndex == 1 ? R.drawable.bg_slot_selected : R.drawable.bg_slot_default);
-        slot3.setBackgroundResource(selectedShapeIndex == 2 ? R.drawable.bg_slot_selected : R.drawable.bg_slot_default);
-    }
-
-    private void renderBlockInSlot(FrameLayout slot, Block block) {
-        slot.removeAllViews();
-        if (block == null || block.isUsed()) {
-            return;
-        }
-
-        int[][] shape = block.getShape();
-        int rows = block.getRows();
-        int cols = block.getCols();
-
-        LinearLayout blockContainer = new LinearLayout(this);
-        blockContainer.setOrientation(LinearLayout.VERTICAL);
-        blockContainer.setGravity(Gravity.CENTER);
-
-        int miniCellSize = (int) (getResources().getDisplayMetrics().density * 18);
-
-        for (int r = 0; r < rows; r++) {
-            LinearLayout rowLayout = new LinearLayout(this);
-            rowLayout.setOrientation(LinearLayout.HORIZONTAL);
-            rowLayout.setGravity(Gravity.CENTER);
-
-            for (int c = 0; c < cols; c++) {
-                View cell = new View(this);
-                LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(miniCellSize, miniCellSize);
-                params.setMargins(2, 2, 2, 2);
-                cell.setLayoutParams(params);
-
-                if (shape[r][c] != 0) {
-                    cell.setBackgroundResource(block.getDrawableResId());
-                } else {
-                    cell.setBackgroundResource(android.R.color.transparent);
-                }
-                rowLayout.addView(cell);
-            }
-            blockContainer.addView(rowLayout);
-        }
-
-        slot.addView(blockContainer);
+    private void updateToggleIcons() {
+        binding.btnSound.setImageResource(settings.isSoundOn() ? R.drawable.ic_volume_on : R.drawable.ic_volume_off);
+        binding.btnSound.setAlpha(settings.isSoundOn() ? 1f : 0.45f);
+        binding.btnVibration.setAlpha(settings.isVibrationOn() ? 1f : 0.35f);
     }
 
     private void restartGame() {
+        binding.getRoot().removeCallbacks(gameOverRunnable);   // cancel a pending game over
         gameLogic.resetGame();
-        scoreManager.resetCurrentScore();
-        selectedShapeIndex = -1;
-        updateBoardGridUI();
-        renderBlockTray();
-        updateScoresUI();
-        Toast.makeText(this, "Game Restarted!", Toast.LENGTH_SHORT).show();
+        gameOverShown = false;
+        binding.boardView.clearPreview();
+        binding.boardView.invalidate();
+        updateScoreUI(false);
+        renderTray();
     }
 
-    private void updateBoardGridUI() {
-        clearDragPreview();
+    // =====================================================================
+    //  Tray (the 3 pieces at the bottom)
+    // =====================================================================
+
+    private void renderTray() {
+        for (int i = 0; i < trayViews.length; i++) {
+            Block block = gameLogic.getShape(i);
+            BlockView view = trayViews[i];
+            if (block == null || block.isUsed()) {
+                view.setVisibility(View.INVISIBLE);
+                continue;
+            }
+            boolean isNewPiece = view.getBlock() != block;
+            view.setBlock(block, getTrayCellSize(i));
+            view.setVisibility(View.VISIBLE);
+            // Pieces that fit nowhere are shown faded
+            view.setAlpha(gameLogic.canPlaceAnywhere(block) ? 1f : 0.3f);
+
+            if (isNewPiece) {
+                // Small "appear" animation for newly dealt pieces
+                view.setScaleX(0.4f);
+                view.setScaleY(0.4f);
+                view.animate().scaleX(1f).scaleY(1f).setDuration(260)
+                        .setStartDelay(i * 70L)
+                        .setInterpolator(new OvershootInterpolator()).start();
+            }
+        }
     }
 
-    private void updateScoresUI() {
-        int currentScore = gameLogic.getCurrentScore();
-        scoreManager.saveCurrentScore(currentScore);
-        scoreManager.checkAndSaveHighScore(currentScore);
+    /** Tray squares are small, so even a 5-long piece fits in its slot. */
+    private float getTrayCellSize(int slotIndex) {
+        float maxSize = dp(22);
+        int slotWidth = traySlots[slotIndex].getWidth();
+        if (slotWidth <= 0) return dp(18);
+        return Math.min(maxSize, (slotWidth - dp(12)) / 5f);
+    }
 
-        tvScore.setText(String.valueOf(currentScore));
-        tvHighScore.setText(String.valueOf(scoreManager.getHighScore()));
+    // =====================================================================
+    //  Drag and drop (custom, using onTouch)
+    // =====================================================================
+
+    @SuppressLint("ClickableViewAccessibility")
+    private void setupSlotTouch(int index) {
+        traySlots[index].setOnTouchListener((v, event) -> {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    return startDrag(index, event);
+                case MotionEvent.ACTION_MOVE:
+                    if (draggingIndex == index) moveFloatingPiece(event.getRawX(), event.getRawY());
+                    return true;
+                case MotionEvent.ACTION_UP:
+                    if (draggingIndex == index) endDrag();
+                    v.performClick();
+                    return true;
+                case MotionEvent.ACTION_CANCEL:
+                    if (draggingIndex == index) cancelDrag();
+                    return true;
+                default:
+                    return false;
+            }
+        });
+    }
+
+    private boolean startDrag(int index, MotionEvent event) {
+        Block block = gameLogic.getShape(index);
+        if (draggingIndex != -1 || block == null || block.isUsed() || gameOverShown) {
+            return false;
+        }
+        draggingIndex = index;
+        targetValid = false;
+
+        // Create the full-size floating piece (same square size as the board)
+        float cellSize = binding.boardView.getCellSize();
+        floatingPiece = new BlockView(this);
+        floatingPiece.setBlock(block, cellSize);
+        int width = (int) (block.getCols() * cellSize);
+        int height = (int) (block.getRows() * cellSize);
+        binding.dragLayer.addView(floatingPiece, new FrameLayout.LayoutParams(width, height));
+
+        // Grows from the tray size to full size, from its bottom centre
+        floatingPiece.setPivotX(width / 2f);
+        floatingPiece.setPivotY(height);
+        float startScale = getTrayCellSize(index) / cellSize;
+        floatingPiece.setScaleX(startScale);
+        floatingPiece.setScaleY(startScale);
+        floatingPiece.animate().scaleX(1f).scaleY(1f).setDuration(120).start();
+
+        trayViews[index].setVisibility(View.INVISIBLE);
+        moveFloatingPiece(event.getRawX(), event.getRawY());
+        vibration.light();
+        return true;
+    }
+
+    /** Puts the floating piece above the finger and updates the ghost preview on the board. */
+    private void moveFloatingPiece(float rawX, float rawY) {
+        if (floatingPiece == null) return;
+        Block block = gameLogic.getShape(draggingIndex);
+        float cellSize = binding.boardView.getCellSize();
+        float width = block.getCols() * cellSize;
+        float height = block.getRows() * cellSize;
+
+        // Screen position of the drag layer (to turn screen coordinates into layer coordinates)
+        int[] layerPos = new int[2];
+        binding.dragLayer.getLocationOnScreen(layerPos);
+
+        // Piece is centred on the finger horizontally and sits LIFT pixels above it
+        float lift = dp(36);
+        float left = rawX - width / 2f;
+        float top = rawY - height - lift;
+        floatingPiece.setX(left - layerPos[0]);
+        floatingPiece.setY(top - layerPos[1]);
+
+        // Which board square is under the CENTRE of the piece's top-left square?
+        int[] cell = binding.boardView.screenPointToCell(left + cellSize / 2f, top + cellSize / 2f);
+        targetRow = cell[0];
+        targetCol = cell[1];
+        targetValid = gameLogic.canPlaceBlock(block, targetRow, targetCol);
+
+        if (targetValid) {
+            binding.boardView.showPreview(block, targetRow, targetCol);
+        } else {
+            binding.boardView.clearPreview();
+        }
+    }
+
+    private void endDrag() {
+        binding.boardView.clearPreview();
+        if (targetValid) {
+            int index = draggingIndex;
+            removeFloatingPiece();
+            draggingIndex = -1;
+            performMove(index, targetRow, targetCol);
+        } else {
+            // Not a valid spot: buzz only if the piece was over the board
+            if (targetRow >= -1 && targetRow <= GameLogic.GRID_SIZE
+                    && targetCol >= -1 && targetCol <= GameLogic.GRID_SIZE) {
+                vibration.error();
+                soundManager.playInvalid();
+            }
+            cancelDrag();
+        }
+    }
+
+    /** Fly the floating piece back to its slot, then show the tray piece again. */
+    private void cancelDrag() {
+        binding.boardView.clearPreview();
+        int index = draggingIndex;
+        if (floatingPiece == null || index == -1) {
+            draggingIndex = -1;
+            return;
+        }
+        BlockView piece = floatingPiece;
+        floatingPiece = null;
+        draggingIndex = -1;
+
+        int[] slotPos = new int[2];
+        int[] layerPos = new int[2];
+        traySlots[index].getLocationOnScreen(slotPos);
+        binding.dragLayer.getLocationOnScreen(layerPos);
+        float slotCenterX = slotPos[0] - layerPos[0] + traySlots[index].getWidth() / 2f;
+        float slotCenterY = slotPos[1] - layerPos[1] + traySlots[index].getHeight() / 2f;
+        float scale = getTrayCellSize(index) / binding.boardView.getCellSize();
+
+        piece.setPivotX(piece.getWidth() / 2f);
+        piece.setPivotY(piece.getHeight() / 2f);
+        piece.animate()
+                .x(slotCenterX - piece.getWidth() / 2f)
+                .y(slotCenterY - piece.getHeight() / 2f)
+                .scaleX(scale).scaleY(scale)
+                .setDuration(180)
+                .setInterpolator(new DecelerateInterpolator())
+                .withEndAction(() -> {
+                    binding.dragLayer.removeView(piece);
+                    trayViews[index].setVisibility(View.VISIBLE);
+                })
+                .start();
+    }
+
+    private void removeFloatingPiece() {
+        if (floatingPiece != null) {
+            binding.dragLayer.removeView(floatingPiece);
+            floatingPiece = null;
+        }
+    }
+
+    // =====================================================================
+    //  Placing a piece: logic + feedback (animation, sound, vibration, text)
+    // =====================================================================
+
+    private void performMove(int index, int row, int col) {
+        MoveResult result = gameLogic.placeBlock(index, row, col);
+        if (result == null) return;
+
+        binding.boardView.playPlaceAnimation(result.getPlacedCells());
+
+        if (result.getLinesCleared() > 0) {
+            binding.boardView.playClearAnimation(result.getClearedCells());
+            if (result.getLinesCleared() >= 2 || result.getStreak() >= 2) {
+                soundManager.playCombo();
+                vibration.strong();
+            } else {
+                soundManager.playClear();
+                vibration.medium();
+            }
+            showBanner(result);
+        } else {
+            soundManager.playPlace();
+            vibration.light();
+        }
+
+        showPointsPopup(result.getPoints(), row, col);
+        updateScoreUI(true);
+        renderTray();
+
+        if (gameLogic.isGameOver()) {
+            gameOverShown = true;
+            // Wait so the player can see the last move, then go to Game Over
+            binding.getRoot().postDelayed(gameOverRunnable, 1100);
+        }
+    }
+
+    private void updateScoreUI(boolean animate) {
+        int newScore = gameLogic.getScore();
+        int best = Math.max(scoreManager.getHighScore(), newScore);
+        binding.tvBest.setText(String.valueOf(best));
+
+        if (animate && newScore != displayedScore) {
+            // Count up from the old score to the new score
+            ValueAnimator counter = ValueAnimator.ofInt(displayedScore, newScore);
+            counter.setDuration(400);
+            counter.addUpdateListener(a -> binding.tvScore.setText(String.valueOf(a.getAnimatedValue())));
+            counter.start();
+            binding.tvScore.animate().scaleX(1.15f).scaleY(1.15f).setDuration(120)
+                    .withEndAction(() -> binding.tvScore.animate().scaleX(1f).scaleY(1f).setDuration(160).start())
+                    .start();
+        } else {
+            binding.tvScore.setText(String.valueOf(newScore));
+        }
+        displayedScore = newScore;
+
+        int streak = gameLogic.getStreak();
+        if (streak >= 2) {
+            binding.tvStreak.setText(getString(R.string.streak_format, streak));
+            binding.tvStreak.setVisibility(View.VISIBLE);
+        } else {
+            binding.tvStreak.setVisibility(View.INVISIBLE);
+        }
+    }
+
+    /** "+12" text that floats up from where the piece was placed. */
+    private void showPointsPopup(int points, int row, int col) {
+        TextView popup = makeOverlayText("+" + points, 26, Color.WHITE);
+        float cellSize = binding.boardView.getCellSize();
+        int[] boardPos = new int[2];
+        int[] layerPos = new int[2];
+        binding.boardView.getLocationOnScreen(boardPos);
+        binding.dragLayer.getLocationOnScreen(layerPos);
+        float x = boardPos[0] - layerPos[0] + binding.boardView.getPaddingLeft() + (col + 0.5f) * cellSize;
+        float y = boardPos[1] - layerPos[1] + binding.boardView.getPaddingTop() + row * cellSize;
+
+        binding.dragLayer.addView(popup);
+        popup.post(() -> {
+            popup.setX(x - popup.getWidth() / 2f);
+            popup.setY(y - popup.getHeight() / 2f);
+            popup.animate().translationYBy(-dp(70)).alpha(0f).setDuration(900)
+                    .withEndAction(() -> binding.dragLayer.removeView(popup)).start();
+        });
+    }
+
+    /** Big text in the middle of the board: COMBO / STREAK / PERFECT. */
+    private void showBanner(MoveResult result) {
+        String text;
+        int color;
+        if (result.isPerfectClear()) {
+            text = getString(R.string.perfect_clear);
+            color = ContextCompat.getColor(this, R.color.yellow_accent);
+        } else if (result.getLinesCleared() >= 2) {
+            text = getString(R.string.combo_format, result.getLinesCleared());
+            color = ContextCompat.getColor(this, R.color.teal_accent);
+        } else if (result.getStreak() >= 2) {
+            text = getString(R.string.streak_format, result.getStreak());
+            color = ContextCompat.getColor(this, R.color.orange_accent);
+        } else {
+            text = getString(R.string.nice);
+            color = ContextCompat.getColor(this, R.color.green_accent);
+        }
+
+        TextView banner = makeOverlayText(text, 40, color);
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER);
+        binding.dragLayer.addView(banner, params);
+        banner.setScaleX(0.3f);
+        banner.setScaleY(0.3f);
+        banner.setAlpha(0f);
+        banner.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(260)
+                .setInterpolator(new OvershootInterpolator(2f))
+                .withEndAction(() -> banner.animate().alpha(0f).translationYBy(-dp(40))
+                        .setStartDelay(450).setDuration(350)
+                        .withEndAction(() -> binding.dragLayer.removeView(banner)).start())
+                .start();
+    }
+
+    private TextView makeOverlayText(String text, int sizeSp, int color) {
+        TextView tv = new TextView(this);
+        tv.setText(text);
+        tv.setTextColor(color);
+        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
+        tv.setTypeface(android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.NORMAL));
+        tv.setShadowLayer(dp(8), 0, dp(2), Color.argb(170, 0, 0, 0));
+        return tv;
     }
 
     private void triggerGameOver() {
-        Intent intent = new Intent(GameActivity.this, GameOverActivity.class);
-        intent.putExtra(GameOverActivity.EXTRA_FINAL_SCORE, gameLogic.getCurrentScore());
+        if (isFinishing()) return;
+        soundManager.playGameOver();
+        vibration.strong();
+
+        // Send the results to the Game Over screen with putExtra()
+        Intent intent = new Intent(this, GameOverActivity.class);
+        intent.putExtra(EXTRA_SCORE, gameLogic.getScore());
+        intent.putExtra(EXTRA_LINES, gameLogic.getTotalLinesCleared());
+        intent.putExtra(EXTRA_BEST_COMBO, gameLogic.getBestCombo());
+        intent.putExtra(EXTRA_BEST_STREAK, gameLogic.getBestStreak());
+        intent.putExtra(EXTRA_MOVES, gameLogic.getMovesMade());
         startActivity(intent);
         finish();
+    }
+
+    private float dp(float value) {
+        return value * getResources().getDisplayMetrics().density;
     }
 }

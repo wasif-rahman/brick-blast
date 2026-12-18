@@ -25,6 +25,10 @@ android {
             )
         }
     }
+    // View Binding: generates a "Binding" class for every XML layout
+    buildFeatures {
+        viewBinding = true
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11

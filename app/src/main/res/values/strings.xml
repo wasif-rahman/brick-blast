@@ -1,34 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Brick Blast</string>
-    <string name="game_title">BLOCK PUZZLE</string>
-    <string name="subtitle">Brick Blast Edition</string>
+    <string name="game_title">BRICK BLAST</string>
+    <string name="subtitle">Fit the blocks. Clear the lines.</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="sound">Sound</string>
+    <string name="vibration">Vibration</string>
+    <string name="logo">Brick Blast logo</string>
 
     <!-- Home Screen -->
-    <string name="btn_play_game">PLAY GAME</string>
+    <string name="btn_play_game">PLAY</string>
     <string name="btn_how_to_play">HOW TO PLAY</string>
     <string name="high_score_label">BEST SCORE</string>
     <string name="current_score_label">SCORE</string>
 
     <!-- Game Screen -->
     <string name="restart">Restart</string>
-    <string name="available_blocks_title">Shapes</string>
+    <string name="restart_title">Restart game?</string>
+    <string name="restart_message">Your current score will be lost.</string>
+    <string name="combo_format">COMBO x%1$d!</string>
+    <string name="streak_format">STREAK x%1$d</string>
+    <string name="perfect_clear">PERFECT CLEAR!</string>
+    <string name="nice">NICE!</string>
 
     <!-- Instructions Screen -->
     <string name="instructions_title">How To Play</string>
     <string name="btn_back">Back</string>
 
-    <string name="rule_1_title">1. Drag &amp; Place Blocks</string>
-    <string name="rule_1_desc">Drag the available block shapes from the bottom tray and place them onto the 8x8 grid.</string>
+    <string name="rule_1_title">1. Drag &amp; Drop</string>
+    <string name="rule_1_desc">Drag a piece from the tray and drop it on the 8x8 board. A ghost shows where it will land. Every square you place gives 1 point.</string>
 
-    <string name="rule_2_title">2. Complete Rows &amp; Columns</string>
-    <string name="rule_2_desc">Fill full horizontal rows or vertical columns to clear blocks and earn points.</string>
+    <string name="rule_2_title">2. Clear Lines</string>
+    <string name="rule_2_desc">Fill a full row or column to clear it. Lines that are about to clear light up while you drag.</string>
 
-    <string name="rule_3_title">3. Earn High Scores</string>
-    <string name="rule_3_desc">Clear multiple lines at once to gain bonus combo points and set new high records!</string>
+    <string name="rule_3_title">3. Combos &amp; Streaks</string>
+    <string name="rule_3_desc">Combo: clearing N lines in one move gives 10 x N x N points (2 lines = 40). Streak: clearing lines on back-to-back moves multiplies the points (up to x5). An empty board gives +100.</string>
 
-    <string name="rule_4_title">4. Game Over Condition</string>
-    <string name="rule_4_desc">The game ends when there is no remaining space on the 8x8 board for any of the available shapes.</string>
+    <string name="rule_4_title">4. Game Over</string>
+    <string name="rule_4_desc">You get 3 new pieces after using all 3. The game ends when none of your pieces fits on the board. Faded pieces in the tray do not fit anywhere.</string>
 
     <!-- Game Over Screen -->
     <string name="game_over_title">GAME OVER</string>
@@ -37,4 +49,7 @@
     <string name="new_high_score">NEW HIGH SCORE!</string>
     <string name="btn_play_again">PLAY AGAIN</string>
     <string name="btn_home">MAIN MENU</string>
+    <string name="stat_lines">Lines</string>
+    <string name="stat_combo">Best Combo</string>
+    <string name="stat_streak">Best Streak</string>
 </resources>
