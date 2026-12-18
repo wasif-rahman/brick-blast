@@ -48,7 +48,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:fontFamily="sans-serif-black"
+                android:fontFamily="@font/poppins_extrabold"
                 android:textColor="@color/text_gold"
                 android:textSize="56sp" />
 
@@ -68,7 +68,7 @@
                         android:id="@+id/tv_lines"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
+                        android:fontFamily="@font/poppins_extrabold"
                         android:textColor="@color/teal_accent"
                         android:textSize="20sp" />
 
@@ -90,7 +90,7 @@
                         android:id="@+id/tv_combo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
+                        android:fontFamily="@font/poppins_extrabold"
                         android:textColor="@color/purple_primary"
                         android:textSize="20sp" />
 
@@ -112,7 +112,7 @@
                         android:id="@+id/tv_streak"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
+                        android:fontFamily="@font/poppins_extrabold"
                         android:textColor="@color/orange_accent"
                         android:textSize="20sp" />
 
@@ -134,7 +134,7 @@
                         android:id="@+id/tv_moves"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
+                        android:fontFamily="@font/poppins_extrabold"
                         android:textColor="@color/green_accent"
                         android:textSize="20sp" />
 

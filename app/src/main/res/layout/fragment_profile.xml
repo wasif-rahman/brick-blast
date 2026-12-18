@@ -53,7 +53,7 @@
                     android:id="@+id/tv_best_score"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-black"
+                    android:fontFamily="@font/poppins_extrabold"
                     android:text="0"
                     android:textColor="@color/text_gold"
                     android:textSize="26sp" />
@@ -74,7 +74,7 @@
                     android:id="@+id/tv_games"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-black"
+                    android:fontFamily="@font/poppins_extrabold"
                     android:text="0"
                     android:textColor="@color/teal_accent"
                     android:textSize="26sp" />

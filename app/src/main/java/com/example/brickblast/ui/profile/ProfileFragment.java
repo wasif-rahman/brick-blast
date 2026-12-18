@@ -25,7 +25,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException;
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.ListenerRegistration;
 
@@ -143,31 +144,56 @@ public class ProfileFragment extends Fragment {
                 .show();
     }
 
-    /** DELETE on Firestore (+ the Firebase Auth account), only after confirming. */
+    /**
+     * DELETE on Firestore (+ the Firebase Auth account), only after confirming.
+     * Firebase only lets you delete an account if you logged in recently, so the
+     * dialog also asks for the password and we RE-AUTHENTICATE first.
+     */
     private void confirmDeleteAccount(FirebaseUser user) {
-        new MaterialAlertDialogBuilder(requireContext())
+        TextInputLayout layout = new TextInputLayout(requireContext());
+        layout.setEndIconMode(TextInputLayout.END_ICON_PASSWORD_TOGGLE);
+        layout.setHint(getString(R.string.hint_password));
+        TextInputEditText input = new TextInputEditText(layout.getContext());
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        layout.addView(input);
+        FrameLayout box = new FrameLayout(requireContext());
+        int pad = (int) (20 * getResources().getDisplayMetrics().density);
+        box.setPadding(pad, pad / 2, pad, 0);
+        box.addView(layout);
+
+        androidx.appcompat.app.AlertDialog dialog = new MaterialAlertDialogBuilder(requireContext())
                 .setTitle(R.string.delete_account_title)
                 .setMessage(R.string.delete_account_message)
                 .setIcon(R.drawable.ic_delete)
+                .setView(box)
                 .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.btn_delete, (d, w) ->
-                        repo.deleteProfile(user.getUid())
-                                .continueWithTask(task -> user.delete())
-                                .addOnSuccessListener(x -> {
-                                    new SessionManager(requireContext()).clear();
-                                    Toast.makeText(requireContext(), R.string.account_deleted, Toast.LENGTH_SHORT).show();
-                                    goToLogin();
-                                })
-                                .addOnFailureListener(e -> {
-                                    if (e instanceof FirebaseAuthRecentLoginRequiredException) {
-                                        // Account was NOT deleted, so put the profile back
-                                        if (profile != null) repo.createProfile(profile);
-                                        Toast.makeText(requireContext(), R.string.relogin_needed, Toast.LENGTH_LONG).show();
-                                    } else {
-                                        Toast.makeText(requireContext(), e.getLocalizedMessage(), Toast.LENGTH_LONG).show();
-                                    }
-                                }))
+                .setPositiveButton(R.string.btn_delete, null)   // set below to validate first
                 .show();
+
+        dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String password = input.getText() == null ? "" : input.getText().toString();
+            if (password.length() < 6 || user.getEmail() == null) {
+                layout.setError(getString(R.string.err_password));
+                return;
+            }
+            AuthCredential credential = EmailAuthProvider.getCredential(user.getEmail(), password);
+            user.reauthenticate(credential)                                  // 1. prove it is really you
+                    .continueWithTask(t -> {
+                        if (!t.isSuccessful()) throw t.getException();
+                        return repo.deleteProfile(user.getUid());          // 2. delete Firestore profile
+                    })
+                    .continueWithTask(t -> {
+                        if (!t.isSuccessful()) throw t.getException();
+                        return user.delete();                              // 3. delete the login account
+                    })
+                    .addOnSuccessListener(x -> {
+                        dialog.dismiss();
+                        new SessionManager(requireContext()).clear();
+                        Toast.makeText(requireContext(), R.string.account_deleted, Toast.LENGTH_SHORT).show();
+                        goToLogin();
+                    })
+                    .addOnFailureListener(e -> layout.setError(e.getLocalizedMessage()));
+        });
     }
 
     private void goToLogin() {

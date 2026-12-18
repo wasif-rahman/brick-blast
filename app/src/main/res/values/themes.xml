@@ -12,5 +12,30 @@
         <item name="android:statusBarColor">@color/bg_dark</item>
         <item name="android:navigationBarColor">@color/bg_dark</item>
         <item name="android:windowBackground">@color/bg_dark</item>
+
+        <!-- One font for the whole app: Poppins -->
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="android:textViewStyle">@style/AppTextView</item>
+
+        <!-- Dialogs, chips and other Material surfaces use our card colours -->
+        <item name="colorSurfaceContainerHigh">@color/bg_card</item>
+        <item name="colorSurfaceContainerHighest">@color/bg_card</item>
+        <item name="colorSurfaceContainer">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSecondaryContainer">#2E2870</item>
+        <item name="colorOnSecondaryContainer">@color/text_primary</item>
+        <item name="colorOutline">#4A43A0</item>
+        <item name="materialAlertDialogTheme">@style/AppDialog</item>
+    </style>
+
+    <style name="AppTextView" parent="Widget.AppCompat.TextView">
+        <item name="android:fontFamily">@font/poppins</item>
+    </style>
+
+    <style name="AppDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurfaceContainerHigh">@color/bg_card</item>
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="colorPrimary">@color/teal_accent</item>
     </style>
 </resources>

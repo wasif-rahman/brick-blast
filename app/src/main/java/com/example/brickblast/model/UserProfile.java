@@ -38,7 +38,9 @@ public class UserProfile {
     public long getCreatedAt() { return createdAt; }
     public void setCreatedAt(long createdAt) { this.createdAt = createdAt; }
 
-    /** Online avatar picture (loaded with Glide). The same nickname always gives the same robot. */
+    /** Online avatar picture (loaded with Glide). The same nickname always gives the same robot.
+     *  @Exclude = do not save this value in Firestore (it is calculated from the nickname). */
+    @com.google.firebase.firestore.Exclude
     public String getAvatarUrl() {
         return avatarUrlFor(nickname);
     }

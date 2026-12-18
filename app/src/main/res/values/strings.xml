@@ -84,7 +84,7 @@
     <string name="reset_sent">Password reset email sent</string>
 
     <!-- Home -->
-    <string name="greeting">Hi, %1$s 👋</string>
+    <string name="greeting">Hi, %1$s</string>
 
     <!-- History (Room CRUD) -->
     <string name="history_title">Match History</string>
@@ -120,7 +120,7 @@
     <string name="leaderboard_title">Leaderboard</string>
     <string name="leaderboard_subtitle">Live top 20 · updates instantly</string>
     <string name="empty_leaderboard">No players yet. Be the first!</string>
-    <string name="games_format">%1$d games played</string>
+    <string name="games_format">Games played: %1$d</string>
     <string name="you">(you)</string>
     <string name="network_error">Could not load data. Check your internet connection.</string>
 
@@ -139,7 +139,6 @@
     <string name="delete_account_title">Delete your account?</string>
     <string name="delete_account_message">Your profile and leaderboard score will be deleted forever. Matches saved on this phone stay.</string>
     <string name="account_deleted">Account deleted</string>
-    <string name="relogin_needed">For security, please log in again before deleting your account.</string>
     <string name="nickname_updated">Nickname updated</string>
     <string name="save">Save</string>
 

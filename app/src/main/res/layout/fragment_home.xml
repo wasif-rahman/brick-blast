@@ -10,7 +10,7 @@
         android:id="@+id/tv_greeting"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/poppins_medium"
         android:textColor="@color/text_secondary"
         android:textSize="18sp" />
 
@@ -31,7 +31,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:fontFamily="sans-serif-black"
+        android:fontFamily="@font/poppins_extrabold"
         android:letterSpacing="0.06"
         android:text="@string/game_title"
         android:textColor="@color/text_primary"
@@ -69,7 +69,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:fontFamily="sans-serif-black"
+            android:fontFamily="@font/poppins_extrabold"
             android:text="0"
             android:textColor="@color/text_gold"
             android:textSize="34sp" />
@@ -85,7 +85,7 @@
         android:layout_width="match_parent"
         android:layout_height="58dp"
         android:background="@drawable/bg_btn_primary"
-        android:fontFamily="sans-serif-black"
+        android:fontFamily="@font/poppins_extrabold"
         android:text="@string/btn_play_game"
         android:textColor="@color/text_primary"
         android:textSize="20sp" />
@@ -97,7 +97,7 @@
         android:layout_marginTop="14dp"
         android:layout_marginBottom="8dp"
         android:background="@drawable/bg_btn_secondary"
-        android:fontFamily="sans-serif-black"
+        android:fontFamily="@font/poppins_extrabold"
         android:text="@string/btn_how_to_play"
         android:textColor="@color/bg_dark"
         android:textSize="16sp" />

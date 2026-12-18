@@ -459,7 +459,7 @@ public class GameActivity extends AppCompatActivity {
         tv.setText(text);
         tv.setTextColor(color);
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
-        tv.setTypeface(android.graphics.Typeface.create("sans-serif-black", android.graphics.Typeface.NORMAL));
+        tv.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.poppins_extrabold));
         tv.setShadowLayer(dp(8), 0, dp(2), Color.argb(170, 0, 0, 0));
         return tv;
     }

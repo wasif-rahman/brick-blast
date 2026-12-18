@@ -18,7 +18,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:fontFamily="sans-serif-black"
+            android:fontFamily="@font/poppins_extrabold"
             android:letterSpacing="0.06"
             android:text="@string/game_over_title"
             android:textColor="@color/coral_accent"
@@ -29,7 +29,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:fontFamily="sans-serif-black"
+            android:fontFamily="@font/poppins_extrabold"
             android:text="@string/new_high_score"
             android:textColor="@color/yellow_accent"
             android:textSize="16sp"
@@ -57,7 +57,7 @@
                 android:id="@+id/tv_final_score"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-black"
+                android:fontFamily="@font/poppins_extrabold"
                 android:text="0"
                 android:textColor="@color/text_primary"
                 android:textSize="48sp" />
@@ -89,7 +89,7 @@
                         android:id="@+id/tv_stat_lines"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
+                        android:fontFamily="@font/poppins_extrabold"
                         android:text="0"
                         android:textColor="@color/teal_accent"
                         android:textSize="22sp" />
@@ -113,7 +113,7 @@
                         android:id="@+id/tv_stat_combo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
+                        android:fontFamily="@font/poppins_extrabold"
                         android:text="0"
                         android:textColor="@color/purple_primary"
                         android:textSize="22sp" />
@@ -137,7 +137,7 @@
                         android:id="@+id/tv_stat_streak"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
+                        android:fontFamily="@font/poppins_extrabold"
                         android:text="0"
                         android:textColor="@color/orange_accent"
                         android:textSize="22sp" />
@@ -214,7 +214,7 @@
             android:layout_height="58dp"
             android:layout_marginTop="24dp"
             android:background="@drawable/bg_btn_primary"
-            android:fontFamily="sans-serif-black"
+            android:fontFamily="@font/poppins_extrabold"
             android:text="@string/btn_play_again"
             android:textColor="@color/text_primary"
             android:textSize="18sp" />
@@ -225,7 +225,7 @@
             android:layout_height="54dp"
             android:layout_marginTop="12dp"
             android:background="@drawable/bg_card_rounded"
-            android:fontFamily="sans-serif-black"
+            android:fontFamily="@font/poppins_extrabold"
             android:text="@string/btn_home"
             android:textColor="@color/text_primary"
             android:textSize="16sp" />
