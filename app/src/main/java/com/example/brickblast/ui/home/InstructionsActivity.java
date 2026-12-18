@@ -1,4 +1,6 @@
-package com.example.brickblast;
+package com.example.brickblast.ui.home;
+
+import com.example.brickblast.R;
 
 import android.os.Bundle;
 import android.widget.Button;

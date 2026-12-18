@@ -1,4 +1,6 @@
-package com.example.brickblast;
+package com.example.brickblast.ui.game;
+
+import com.example.brickblast.R;
 
 import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;

@@ -52,4 +52,112 @@
     <string name="stat_lines">Lines</string>
     <string name="stat_combo">Best Combo</string>
     <string name="stat_streak">Best Streak</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_history">History</string>
+    <string name="nav_leaderboard">Leaders</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Auth -->
+    <string name="welcome_back">Welcome back!</string>
+    <string name="login_subtitle">Log in to save your scores and climb the leaderboard.</string>
+    <string name="create_account">Create account</string>
+    <string name="signup_subtitle">Join Brick Blast and compete with your friends.</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm password</string>
+    <string name="hint_nickname">Nickname</string>
+    <string name="btn_login">Log in</string>
+    <string name="btn_signup">Sign up</string>
+    <string name="no_account">Don\'t have an account? <b>Sign up</b></string>
+    <string name="have_account">Already have an account? <b>Log in</b></string>
+    <string name="err_email">Enter a valid email address</string>
+    <string name="err_password">Password must be at least 6 characters</string>
+    <string name="err_password_match">Passwords do not match</string>
+    <string name="err_nickname">Nickname must be 3 to 15 characters</string>
+    <string name="err_required">This field is required</string>
+    <string name="login_success">Welcome, %1$s!</string>
+    <string name="signup_success">Account created!</string>
+    <string name="please_wait">Please wait…</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="reset_sent">Password reset email sent</string>
+
+    <!-- Home -->
+    <string name="greeting">Hi, %1$s 👋</string>
+
+    <!-- History (Room CRUD) -->
+    <string name="history_title">Match History</string>
+    <string name="search_matches">Search by title</string>
+    <string name="sort_newest">Newest</string>
+    <string name="sort_top">Top score</string>
+    <string name="empty_history">No saved matches yet.\nPlay a game and tap \"Save match\" on the Game Over screen.</string>
+    <string name="match_stats_format">%1$d lines · combo x%2$d · streak x%3$d</string>
+    <string name="points_format">%1$d pts</string>
+
+    <!-- Save / detail / edit -->
+    <string name="save_match_title">Save this match</string>
+    <string name="hint_match_title">Title (e.g. My best run)</string>
+    <string name="hint_note">Note (optional)</string>
+    <string name="btn_save_match">Save match</string>
+    <string name="match_saved">Match saved to history</string>
+    <string name="match_updated">Match updated</string>
+    <string name="match_deleted">Match deleted</string>
+    <string name="db_error">Something went wrong with the database</string>
+    <string name="match_details">Match Details</string>
+    <string name="edit_match">Edit Match</string>
+    <string name="btn_edit">Edit</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_save_changes">Save changes</string>
+    <string name="delete_match_title">Delete this match?</string>
+    <string name="delete_match_message">\"%1$s\" will be removed from your history. This cannot be undone.</string>
+    <string name="stat_moves">Moves</string>
+    <string name="label_note">NOTE</string>
+    <string name="no_note">No note</string>
+    <string name="err_title_length">Title must be 3 to 30 characters</string>
+
+    <!-- Leaderboard (Firestore) -->
+    <string name="leaderboard_title">Leaderboard</string>
+    <string name="leaderboard_subtitle">Live top 20 · updates instantly</string>
+    <string name="empty_leaderboard">No players yet. Be the first!</string>
+    <string name="games_format">%1$d games played</string>
+    <string name="you">(you)</string>
+    <string name="network_error">Could not load data. Check your internet connection.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="games_played">GAMES</string>
+    <string name="edit_nickname">Edit nickname</string>
+    <string name="settings">Settings</string>
+    <string name="send_feedback">Send feedback</string>
+    <string name="how_to_play">How to play</string>
+    <string name="logout">Log out</string>
+    <string name="delete_account">Delete account</string>
+    <string name="logout_title">Log out?</string>
+    <string name="logout_message">You can log in again any time.</string>
+    <string name="logged_out">Logged out</string>
+    <string name="delete_account_title">Delete your account?</string>
+    <string name="delete_account_message">Your profile and leaderboard score will be deleted forever. Matches saved on this phone stay.</string>
+    <string name="account_deleted">Account deleted</string>
+    <string name="relogin_needed">For security, please log in again before deleting your account.</string>
+    <string name="nickname_updated">Nickname updated</string>
+    <string name="save">Save</string>
+
+    <!-- Settings -->
+    <string name="settings_sound_desc">Play sound effects</string>
+    <string name="settings_vibration_desc">Vibrate on moves and combos</string>
+    <string name="reset_best">Reset best score</string>
+    <string name="reset_best_title">Reset best score?</string>
+    <string name="reset_best_done">Best score reset</string>
+    <string name="about">About</string>
+    <string name="about_text">Brick Blast v1.0\nCS02310 Mobile Application Development project.</string>
+
+    <!-- Feedback (Realtime Database) -->
+    <string name="feedback_title">Feedback</string>
+    <string name="feedback_subtitle">How do you like Brick Blast?</string>
+    <string name="hint_feedback">Tell us what you think…</string>
+    <string name="btn_send">Send</string>
+    <string name="feedback_sent">Thanks! Your feedback was sent.</string>
+    <string name="err_rating">Please choose a rating</string>
+    <string name="err_feedback_length">Write at least 5 characters</string>
 </resources>

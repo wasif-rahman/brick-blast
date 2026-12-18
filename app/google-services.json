@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1077517350939",
+    "project_id": "brick-blast-5aff4",
+    "storage_bucket": "brick-blast-5aff4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1077517350939:android:df6ce200d8c408df3e20be",
+        "android_client_info": {
+          "package_name": "com.example.brickblast"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABsLKpYT6SP5SCyC0tbOvahSUtP-10T64"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

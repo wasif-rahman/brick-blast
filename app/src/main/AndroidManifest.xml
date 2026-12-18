@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Needed for the vibration feedback in the game -->
+    <!-- Firebase and Glide need the internet (Lab 9) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Vibration feedback in the game -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <application
@@ -14,9 +16,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.BrickBlast">
 
-        <!-- Home Screen -->
+        <!-- 1. Splash: the first screen (launcher) -->
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.auth.SplashActivity"
             android:exported="true"
             android:screenOrientation="portrait">
             <intent-filter>
@@ -25,24 +27,62 @@
             </intent-filter>
         </activity>
 
-        <!-- Game Screen -->
+        <!-- 2-3. Login and Sign Up -->
         <activity
-            android:name=".GameActivity"
+            android:name=".ui.auth.LoginActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.auth.SignUpActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.auth.LoginActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 4. Home with bottom navigation (Home, History, Leaderboard, Profile fragments) -->
+        <activity
+            android:name=".ui.home.MainActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustPan" />
+
+        <!-- 5-6. Game and Game Over -->
+        <activity
+            android:name=".ui.game.GameActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-
-        <!-- Instructions Screen -->
         <activity
-            android:name=".InstructionsActivity"
+            android:name=".ui.game.GameOverActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 7-8. Match details and Edit match (Room CRUD) -->
+        <activity
+            android:name=".ui.history.MatchDetailActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-
-        <!-- Game Over Screen -->
         <activity
-            android:name=".GameOverActivity"
+            android:name=".ui.history.EditMatchActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 9-11. How to play, Settings, Feedback -->
+        <activity
+            android:name=".ui.home.InstructionsActivity"
             android:exported="false"
             android:screenOrientation="portrait" />
-
+        <activity
+            android:name=".ui.profile.SettingsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ui.profile.FeedbackActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

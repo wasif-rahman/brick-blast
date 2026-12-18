@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Online avatar (Glide) -->
+        <ImageView
+            android:id="@+id/iv_avatar"
+            android:layout_width="104dp"
+            android:layout_height="104dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_avatar"
+            android:contentDescription="@string/profile_title"
+            android:padding="10dp" />
+
+        <TextView
+            android:id="@+id/tv_nickname"
+            style="@style/ScreenTitle"
+            android:layout_marginTop="12dp"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/tv_email"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <!-- Stats from Firestore (live) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_best_score"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:text="0"
+                    android:textColor="@color/text_gold"
+                    android:textSize="26sp" />
+
+                <TextView
+                    style="@style/Label"
+                    android:text="@string/high_score_label" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tv_games"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:text="0"
+                    android:textColor="@color/teal_accent"
+                    android:textSize="26sp" />
+
+                <TextView
+                    style="@style/Label"
+                    android:text="@string/games_played" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Menu -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card_rounded"
+            android:orientation="vertical"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:id="@+id/row_edit_nickname"
+                style="@style/MenuRow"
+                android:drawableStart="@drawable/ic_edit"
+                android:text="@string/edit_nickname" />
+
+            <TextView
+                android:id="@+id/row_settings"
+                style="@style/MenuRow"
+                android:drawableStart="@drawable/ic_settings"
+                android:text="@string/settings" />
+
+            <TextView
+                android:id="@+id/row_feedback"
+                style="@style/MenuRow"
+                android:drawableStart="@drawable/ic_feedback"
+                android:text="@string/send_feedback" />
+
+            <TextView
+                android:id="@+id/row_help"
+                style="@style/MenuRow"
+                android:drawableStart="@drawable/ic_help"
+                android:text="@string/how_to_play" />
+
+            <TextView
+                android:id="@+id/row_logout"
+                style="@style/MenuRow"
+                android:drawableStart="@drawable/ic_logout"
+                android:text="@string/logout" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/row_delete_account"
+            style="@style/MenuRow"
+            android:layout_marginTop="12dp"
+            android:drawableStart="@drawable/ic_delete"
+            android:drawableTint="@color/coral_accent"
+            android:text="@string/delete_account"
+            android:textColor="@color/coral_accent" />
+    </LinearLayout>
+</ScrollView>
