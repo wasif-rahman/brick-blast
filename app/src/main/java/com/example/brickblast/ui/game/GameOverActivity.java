@@ -8,7 +8,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.brickblast.ui.BaseActivity;
 
 import com.example.brickblast.data.MatchRepository;
 import com.example.brickblast.data.UserRepository;
@@ -35,7 +35,7 @@ import java.util.Date;
  *  - CREATES a Match in the Room database when the player taps "Save match"
  *  - sends the score to Firestore (best score + games played) for the leaderboard
  */
-public class GameOverActivity extends AppCompatActivity {
+public class GameOverActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

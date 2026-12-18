@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:fontFamily="@font/poppins_medium"
-        android:textColor="@color/text_secondary"
+        android:textColor="?attr/bb_text_muted"
         android:textSize="18sp" />
 
     <View
@@ -34,7 +34,7 @@
         android:fontFamily="@font/poppins_extrabold"
         android:letterSpacing="0.06"
         android:text="@string/game_title"
-        android:textColor="@color/text_primary"
+        android:textColor="?attr/bb_text"
         android:textSize="38sp" />
 
     <TextView
@@ -42,7 +42,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="@string/subtitle"
-        android:textColor="@color/teal_accent"
+        android:textColor="?attr/bb_highlight"
         android:textSize="15sp" />
 
     <!-- Best score card -->
@@ -60,7 +60,7 @@
             android:layout_height="wrap_content"
             android:letterSpacing="0.1"
             android:text="@string/high_score_label"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/bb_text_muted"
             android:textSize="13sp"
             android:textStyle="bold" />
 
@@ -71,7 +71,7 @@
             android:layout_marginTop="4dp"
             android:fontFamily="@font/poppins_extrabold"
             android:text="0"
-            android:textColor="@color/text_gold"
+            android:textColor="?attr/bb_text_gold"
             android:textSize="34sp" />
     </LinearLayout>
 
@@ -87,7 +87,7 @@
         android:background="@drawable/bg_btn_primary"
         android:fontFamily="@font/poppins_extrabold"
         android:text="@string/btn_play_game"
-        android:textColor="@color/text_primary"
+        android:textColor="?attr/bb_on_accent"
         android:textSize="20sp" />
 
     <android.widget.Button
@@ -99,7 +99,7 @@
         android:background="@drawable/bg_btn_secondary"
         android:fontFamily="@font/poppins_extrabold"
         android:text="@string/btn_how_to_play"
-        android:textColor="@color/bg_dark"
+        android:textColor="?attr/bb_accent_dark"
         android:textSize="16sp" />
 
 </LinearLayout>

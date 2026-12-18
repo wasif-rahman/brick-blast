@@ -21,7 +21,7 @@
             android:fontFamily="@font/poppins_extrabold"
             android:letterSpacing="0.06"
             android:text="@string/game_over_title"
-            android:textColor="@color/coral_accent"
+            android:textColor="?attr/bb_danger"
             android:textSize="38sp" />
 
         <TextView
@@ -31,7 +31,7 @@
             android:layout_marginTop="8dp"
             android:fontFamily="@font/poppins_extrabold"
             android:text="@string/new_high_score"
-            android:textColor="@color/yellow_accent"
+            android:textColor="?attr/bb_gold"
             android:textSize="16sp"
             android:visibility="gone" />
 
@@ -49,7 +49,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/final_score_label"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/bb_text_muted"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -59,7 +59,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins_extrabold"
                 android:text="0"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/bb_text"
                 android:textSize="48sp" />
 
             <TextView
@@ -67,7 +67,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:textColor="@color/text_gold"
+                android:textColor="?attr/bb_text_gold"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -91,14 +91,14 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_extrabold"
                         android:text="0"
-                        android:textColor="@color/teal_accent"
+                        android:textColor="?attr/bb_highlight"
                         android:textSize="22sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/stat_lines"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/bb_text_muted"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -115,14 +115,14 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_extrabold"
                         android:text="0"
-                        android:textColor="@color/purple_primary"
+                        android:textColor="?attr/bb_accent"
                         android:textSize="22sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/stat_combo"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/bb_text_muted"
                         android:textSize="12sp" />
                 </LinearLayout>
 
@@ -139,14 +139,14 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_extrabold"
                         android:text="0"
-                        android:textColor="@color/orange_accent"
+                        android:textColor="?attr/bb_warm"
                         android:textSize="22sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/stat_streak"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/bb_text_muted"
                         android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -216,7 +216,7 @@
             android:background="@drawable/bg_btn_primary"
             android:fontFamily="@font/poppins_extrabold"
             android:text="@string/btn_play_again"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/bb_on_accent"
             android:textSize="18sp" />
 
         <android.widget.Button
@@ -227,7 +227,7 @@
             android:background="@drawable/bg_card_rounded"
             android:fontFamily="@font/poppins_extrabold"
             android:text="@string/btn_home"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/bb_text"
             android:textSize="16sp" />
     </LinearLayout>
 </ScrollView>

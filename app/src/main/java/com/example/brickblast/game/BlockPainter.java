@@ -24,8 +24,6 @@ public final class BlockPainter {
 
     private static final Paint PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
     private static final RectF TEMP = new RectF();
-    private static final int EMPTY_OUTER = Color.parseColor("#221F52");
-    private static final int EMPTY_INNER = Color.parseColor("#1A1842");
 
     private BlockPainter() { }
 
@@ -61,13 +59,13 @@ public final class BlockPainter {
         canvas.drawRoundRect(TEMP, h * 0.07f, h * 0.07f, PAINT);
     }
 
-    /** Draws an empty board square (dark, slightly lighter border). */
-    public static void drawEmptyCell(Canvas canvas, RectF rect) {
+    /** Draws an empty board square. The two colours come from the current theme. */
+    public static void drawEmptyCell(Canvas canvas, RectF rect, int outerColor, int innerColor) {
         float radius = rect.width() * 0.16f;
         PAINT.setShader(null);
-        PAINT.setColor(EMPTY_OUTER);
+        PAINT.setColor(outerColor);
         canvas.drawRoundRect(rect, radius, radius, PAINT);
-        PAINT.setColor(EMPTY_INNER);
+        PAINT.setColor(innerColor);
         TEMP.set(rect.left + rect.width() * 0.08f, rect.top + rect.height() * 0.08f,
                 rect.right - rect.width() * 0.08f, rect.bottom - rect.height() * 0.08f);
         canvas.drawRoundRect(TEMP, radius * 0.8f, radius * 0.8f, PAINT);

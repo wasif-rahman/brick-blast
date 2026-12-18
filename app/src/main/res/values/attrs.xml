@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colour "slots" every screen uses (?attr/bb_...). Each theme fills them with its own palette. -->
+    <attr name="bb_bg" format="color" />
+    <attr name="bb_bg_mid" format="color" />
+    <attr name="bb_card" format="color" />
+    <attr name="bb_card_stroke" format="color" />
+    <attr name="bb_board" format="color" />
+    <attr name="bb_accent" format="color" />
+    <attr name="bb_accent_dark" format="color" />
+    <attr name="bb_accent_soft" format="color" />
+    <attr name="bb_highlight" format="color" />
+    <attr name="bb_gold" format="color" />
+    <attr name="bb_danger" format="color" />
+    <attr name="bb_success" format="color" />
+    <attr name="bb_warm" format="color" />
+    <attr name="bb_text" format="color" />
+    <attr name="bb_text_muted" format="color" />
+    <attr name="bb_text_gold" format="color" />
+    <attr name="bb_on_accent" format="color" />
+    <attr name="bb_cell_outer" format="color" />
+    <attr name="bb_cell_inner" format="color" />
+    <attr name="bb_soft_stroke" format="color" />
+    <attr name="bb_outline" format="color" />
+    <attr name="bb_field_idle" format="color" />
+</resources>

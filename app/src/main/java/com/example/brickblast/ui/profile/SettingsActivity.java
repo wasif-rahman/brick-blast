@@ -3,21 +3,22 @@ package com.example.brickblast.ui.profile;
 import android.os.Bundle;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.brickblast.ui.BaseActivity;
 
 import com.example.brickblast.R;
 import com.example.brickblast.databinding.ActivitySettingsBinding;
 import com.example.brickblast.utils.InsetsHelper;
 import com.example.brickblast.utils.ScoreManager;
 import com.example.brickblast.utils.SettingsManager;
+import com.example.brickblast.utils.ThemeHelper;
 import com.example.brickblast.utils.VibrationHelper;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 /**
- * SETTINGS (Lab 8): switches saved in SharedPreferences through SettingsManager.
+ * SETTINGS (Lab 8): switches and the colour theme, saved in SharedPreferences through SettingsManager.
  * The game reads the same values, so turning sound off here mutes the game.
  */
-public class SettingsActivity extends AppCompatActivity {
+public class SettingsActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,6 +42,22 @@ public class SettingsActivity extends AppCompatActivity {
         binding.switchVibration.setOnCheckedChangeListener((b, checked) -> {
             settings.setVibrationOn(checked);
             if (checked) vibration.medium();
+        });
+
+        // THEME PICKER: show the saved theme, save the new one and redraw the screen
+        String[] keys = {ThemeHelper.OLIVE, ThemeHelper.SAGE, ThemeHelper.SAND, ThemeHelper.NIGHT};
+        int[] chipIds = {R.id.chip_olive, R.id.chip_sage, R.id.chip_sand, R.id.chip_night};
+        for (int i = 0; i < keys.length; i++) {
+            if (keys[i].equals(settings.getTheme())) binding.chipGroupTheme.check(chipIds[i]);
+        }
+        binding.chipGroupTheme.setOnCheckedStateChangeListener((group, checkedIds) -> {
+            if (checkedIds.isEmpty()) return;
+            for (int i = 0; i < chipIds.length; i++) {
+                if (chipIds[i] == checkedIds.get(0) && !keys[i].equals(settings.getTheme())) {
+                    settings.setTheme(keys[i]);
+                    recreate();   // rebuild this screen with the new colours
+                }
+            }
         });
 
         binding.btnResetBest.setOnClickListener(v ->

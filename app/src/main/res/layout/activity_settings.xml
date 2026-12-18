@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings saved with SharedPreferences (Lab 8) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/settings_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -27,7 +28,7 @@
             android:paddingStart="12dp"
             android:paddingEnd="8dp"
             android:text="@string/settings_sound_desc"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/bb_text"
             android:textSize="16sp" />
 
         <com.google.android.material.materialswitch.MaterialSwitch
@@ -37,9 +38,56 @@
             android:paddingStart="12dp"
             android:paddingEnd="8dp"
             android:text="@string/settings_vibration_desc"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/bb_text"
             android:textSize="16sp" />
     </LinearLayout>
+
+    <!-- Theme picker: the choice is saved in SharedPreferences -->
+    <TextView
+        style="@style/Label"
+        android:layout_marginTop="24dp"
+        android:text="@string/theme_label" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/chip_group_theme"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_olive"
+            style="@style/ThemeChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/theme_olive"
+            app:chipIconTint="@color/olive_accent" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_sage"
+            style="@style/ThemeChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/theme_sage"
+            app:chipIconTint="@color/sage_accent" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_sand"
+            style="@style/ThemeChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/theme_sand"
+            app:chipIconTint="@color/sand_accent" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_night"
+            style="@style/ThemeChip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/theme_night"
+            app:chipIconTint="@color/night_card_stroke" />
+    </com.google.android.material.chip.ChipGroup>
 
     <android.widget.Button
         android:id="@+id/btn_reset_best"
@@ -58,6 +106,6 @@
         android:layout_marginTop="6dp"
         android:lineSpacingExtra="4dp"
         android:text="@string/about_text"
-        android:textColor="@color/text_secondary"
+        android:textColor="?attr/bb_text_muted"
         android:textSize="14sp" />
 </LinearLayout>

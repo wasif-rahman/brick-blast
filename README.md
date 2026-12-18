@@ -8,9 +8,8 @@
 
 | Name | SAP ID |
 |------|--------|
-| _Member 1_ | _SAP ID_ |
-| _Member 2_ | _SAP ID_ |
-| _Member 3_ | _SAP ID_ |
+| Muhammad Faaiz | 70145565 |
+| Wasif Ul Rahman | 70146971 |
 
 ## Screenshots
 
@@ -45,8 +44,13 @@
 - **Live leaderboard (Firestore):** the top 20 players by best score, which updates instantly with `addSnapshotListener`.
 - **Profile (Firestore CRUD):** profile created on sign-up, shown live, nickname editable, and deletable.
 - **Feedback (Realtime Database):** a star rating and message saved under `feedback/`.
+- **Themes:** 4 colour themes chosen in Settings and saved in SharedPreferences:
+  - **Olive** (default): light cream with olive green
+  - **Sage**: cool, misty green
+  - **Sand**: warm beige with terracotta
+  - **Night**: dark olive
 - **Design:**
-  - Material 3 dark theme with the bundled **Poppins** font
+  - minimal Material 3 look with the bundled **Poppins** font
   - Material vector icons
   - custom adaptive launcher icon
   - wave header on the login and sign-up screens
@@ -69,11 +73,11 @@
 |---|---|---|
 | 1 & 2 | Java OOP | Model classes with constructors, getters and setters: `Block`, `Match`, `UserProfile`, `Feedback`, `MoveResult`. `ArrayList` holds all shapes (`Block.SHAPES`) and `HashMap` holds the feedback data (`Feedback.toMap()`). `try-catch` wraps the Room database calls (`MatchRepository`) and the network write (`FeedbackActivity`). |
 | 3 | First app, layouts, findViewById | XML layouts with TextView, EditText and Button. `findViewById` + `setOnClickListener` are used in `SplashActivity`, `HomeFragment`, `GameOverActivity` and `InstructionsActivity`. Toasts appear after every action. |
-| 4 | ImageView, Intent, Lifecycle, Wave UI | Local logo image (`ic_logo`) and an online avatar loaded with **Glide** (`ProfileFragment`, `LeaderboardAdapter`). Intents handle navigation, with back buttons. `onResume` refreshes the history list, best score and match details. A wave background (`bg_wave`) is on the Login and Sign Up screens. |
+| 4 | ImageView, Intent, Lifecycle, Wave UI | `BaseActivity.onResume()` redraws a screen when the theme was changed. Local logo image (`ic_logo`) and an online avatar loaded with **Glide** (`ProfileFragment`, `LeaderboardAdapter`). Intents handle navigation, with back buttons. `onResume` refreshes the history list, best score and match details. A wave background (`bg_wave`) is on the Login and Sign Up screens. |
 | 5 | Splash, App icon, Intent data, SignUp & SignIn | Animated `SplashActivity` and a custom adaptive `ic_launcher`. `SignUpActivity` and `LoginActivity` validate input. The nickname is sent with `putExtra()` and read in `MainActivity` with `getStringExtra()`. |
 | 6 | Bottom Navigation & Fragments | `BottomNavigationView` with vector icons loads 4 fragments (Home, History, Leaderboard, Profile) through the `FragmentManager` (`MainActivity`). |
 | 7 | RecyclerView & ScrollView | `HistoryFragment` and `LeaderboardFragment` use a RecyclerView (model, Adapter, ViewHolder) with item clicks and `MaterialCardView` items. The forms and detail screens use a ScrollView. |
-| 8 | Intent data passing & SharedPreferences | The selected match id goes to `MatchDetailActivity` and `EditMatchActivity` through an Intent. SharedPreferences store the session (`SessionManager`), sound and vibration settings (`SettingsManager`) and the high score (`ScoreManager`). |
+| 8 | Intent data passing & SharedPreferences | The selected match id goes to `MatchDetailActivity` and `EditMatchActivity` through an Intent. SharedPreferences store the session (`SessionManager`), sound, vibration and colour theme settings (`SettingsManager`) and the high score (`ScoreManager`). |
 | 9 | Firebase Realtime Database | Gradle setup, `google-services.json` and the INTERNET permission. `FeedbackActivity` writes to `feedback/` with `push().setValue()`. |
 | 10 | Firestore setup & data | The nickname from the EditText is saved to Firestore `users/{uid}` and read back on the Profile screen. `addSnapshotListener` gives live updates on the Leaderboard and Profile screens. |
 | 11 | Firebase Authentication | Register and login with email and password. `SplashActivity` checks `getCurrentUser()` at app start. Logout is on the Profile screen, and profile data is stored in Firestore. |

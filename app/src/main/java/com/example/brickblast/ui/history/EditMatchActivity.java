@@ -3,7 +3,7 @@ package com.example.brickblast.ui.history;
 import android.os.Bundle;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.brickblast.ui.BaseActivity;
 
 import com.example.brickblast.R;
 import com.example.brickblast.data.MatchRepository;
@@ -15,7 +15,7 @@ import com.example.brickblast.utils.InsetsHelper;
  * UPDATE: the form opens PRE-FILLED with the saved title and note,
  * validates the input, then saves the changes to Room.
  */
-public class EditMatchActivity extends AppCompatActivity {
+public class EditMatchActivity extends BaseActivity {
 
     private ActivityEditMatchBinding binding;
     private MatchRepository repository;

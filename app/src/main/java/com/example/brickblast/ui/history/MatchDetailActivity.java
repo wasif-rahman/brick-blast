@@ -4,7 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.brickblast.ui.BaseActivity;
 
 import com.example.brickblast.R;
 import com.example.brickblast.data.MatchRepository;
@@ -20,7 +20,7 @@ import java.util.Date;
  * READ one match (its id arrives through the Intent), with buttons to
  * UPDATE (opens EditMatchActivity) and DELETE (after an AlertDialog).
  */
-public class MatchDetailActivity extends AppCompatActivity {
+public class MatchDetailActivity extends BaseActivity {
 
     public static final String EXTRA_MATCH_ID = "extra_match_id";
 

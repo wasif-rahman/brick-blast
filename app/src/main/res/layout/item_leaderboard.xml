@@ -5,10 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="10dp"
-    app:cardBackgroundColor="@color/bg_card"
+    app:cardBackgroundColor="?attr/bb_card"
     app:cardCornerRadius="18dp"
     app:cardElevation="0dp"
-    app:strokeColor="@color/bg_card_stroke"
+    app:strokeColor="?attr/bb_card_stroke"
     app:strokeWidth="1dp">
 
     <LinearLayout
@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins_extrabold"
             android:gravity="center"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/bb_text_muted"
             android:textSize="18sp" />
 
         <!-- Online avatar loaded with Glide -->
@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/bb_text"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -58,7 +58,7 @@
                 android:id="@+id/tv_games"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/bb_text_muted"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -67,7 +67,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins_extrabold"
-            android:textColor="@color/text_gold"
+            android:textColor="?attr/bb_text_gold"
             android:textSize="20sp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

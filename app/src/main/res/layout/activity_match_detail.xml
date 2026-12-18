@@ -31,7 +31,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/bb_text"
                 android:textSize="22sp"
                 android:textStyle="bold" />
 
@@ -40,7 +40,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/bb_text_muted"
                 android:textSize="13sp" />
 
             <TextView
@@ -49,7 +49,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:fontFamily="@font/poppins_extrabold"
-                android:textColor="@color/text_gold"
+                android:textColor="?attr/bb_text_gold"
                 android:textSize="56sp" />
 
             <LinearLayout
@@ -69,14 +69,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_extrabold"
-                        android:textColor="@color/teal_accent"
+                        android:textColor="?attr/bb_highlight"
                         android:textSize="20sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/stat_lines"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/bb_text_muted"
                         android:textSize="12sp" />
                 </LinearLayout>
                 <LinearLayout
@@ -91,14 +91,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_extrabold"
-                        android:textColor="@color/purple_primary"
+                        android:textColor="?attr/bb_accent"
                         android:textSize="20sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/stat_combo"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/bb_text_muted"
                         android:textSize="12sp" />
                 </LinearLayout>
                 <LinearLayout
@@ -113,14 +113,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_extrabold"
-                        android:textColor="@color/orange_accent"
+                        android:textColor="?attr/bb_warm"
                         android:textSize="20sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/stat_streak"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/bb_text_muted"
                         android:textSize="12sp" />
                 </LinearLayout>
                 <LinearLayout
@@ -135,14 +135,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins_extrabold"
-                        android:textColor="@color/green_accent"
+                        android:textColor="?attr/bb_success"
                         android:textSize="20sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/stat_moves"
-                        android:textColor="@color/text_secondary"
+                        android:textColor="?attr/bb_text_muted"
                         android:textSize="12sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -165,7 +165,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:textColor="@color/text_primary"
+                android:textColor="?attr/bb_text"
                 android:textSize="15sp" />
         </LinearLayout>
 

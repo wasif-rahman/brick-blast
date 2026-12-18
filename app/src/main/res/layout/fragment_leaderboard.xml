@@ -17,7 +17,7 @@
         android:layout_marginTop="2dp"
         android:drawablePadding="6dp"
         android:text="@string/leaderboard_subtitle"
-        android:textColor="@color/green_accent"
+        android:textColor="?attr/bb_success"
         android:textSize="13sp" />
 
     <FrameLayout
@@ -37,7 +37,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_gravity="center"
-            android:indeterminateTint="@color/teal_accent" />
+            android:indeterminateTint="?attr/bb_highlight" />
 
         <TextView
             android:id="@+id/tv_empty"
@@ -47,7 +47,7 @@
             android:gravity="center"
             android:padding="24dp"
             android:text="@string/empty_leaderboard"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/bb_text_muted"
             android:textSize="15sp"
             android:visibility="gone" />
     </FrameLayout>

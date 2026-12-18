@@ -7,7 +7,7 @@ import android.util.Patterns;
 import android.view.View;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.brickblast.ui.BaseActivity;
 
 import com.example.brickblast.R;
 import com.example.brickblast.data.UserRepository;
@@ -25,7 +25,7 @@ import com.google.firebase.auth.FirebaseUser;
  *  2. create the account in Firebase Authentication
  *  3. CREATE the user's profile document in Firestore
  */
-public class SignUpActivity extends AppCompatActivity {
+public class SignUpActivity extends BaseActivity {
 
     private ActivitySignUpBinding binding;
 

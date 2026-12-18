@@ -12,7 +12,9 @@ import android.view.animation.OvershootInterpolator;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.example.brickblast.R;
 import com.example.brickblast.model.Block;
+import com.example.brickblast.utils.ThemeHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -48,8 +50,17 @@ public class BoardView extends View {
     private final List<int[]> clearingCells = new ArrayList<>();
     private float clearProgress = 1f;
 
-    public BoardView(Context context) { super(context); }
-    public BoardView(Context context, @Nullable AttributeSet attrs) { super(context, attrs); }
+    // Empty-square colours, read from the current theme
+    private int cellOuter;
+    private int cellInner;
+
+    public BoardView(Context context) { super(context); loadThemeColors(); }
+    public BoardView(Context context, @Nullable AttributeSet attrs) { super(context, attrs); loadThemeColors(); }
+
+    private void loadThemeColors() {
+        cellOuter = ThemeHelper.color(getContext(), R.attr.bb_cell_outer);
+        cellInner = ThemeHelper.color(getContext(), R.attr.bb_cell_inner);
+    }
 
     public void setGameLogic(GameLogic gameLogic) {
         this.gameLogic = gameLogic;
@@ -177,7 +188,7 @@ public class BoardView extends View {
                     if (popping[r][c]) setCellRect(r, c, 0.6f + 0.4f * popProgress);
                     BlockPainter.drawBlock(canvas, cellRect, color, 255);
                 } else {
-                    BlockPainter.drawEmptyCell(canvas, cellRect);
+                    BlockPainter.drawEmptyCell(canvas, cellRect, cellOuter, cellInner);
                     if (isPreviewCell(r, c)) {
                         // Ghost: brighter if this move clears a line
                         int alpha = isPreviewLine(r, c) ? 235 : 120;

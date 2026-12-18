@@ -159,4 +159,9 @@
     <string name="feedback_sent">Thanks! Your feedback was sent.</string>
     <string name="err_rating">Please choose a rating</string>
     <string name="err_feedback_length">Write at least 5 characters</string>
+    <string name="theme_label">THEME</string>
+    <string name="theme_olive">Olive</string>
+    <string name="theme_sage">Sage</string>
+    <string name="theme_sand">Sand</string>
+    <string name="theme_night">Night</string>
 </resources>

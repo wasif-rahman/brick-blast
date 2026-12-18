@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.brickblast.ui.BaseActivity;
 
 import com.example.brickblast.R;
 import com.example.brickblast.databinding.ActivityFeedbackBinding;
@@ -19,7 +19,7 @@ import com.google.firebase.database.FirebaseDatabase;
  * FEEDBACK (Lab 9): saves a rating + message to Firebase REALTIME DATABASE.
  * push() creates a new child with a unique key under "feedback/".
  */
-public class FeedbackActivity extends AppCompatActivity {
+public class FeedbackActivity extends BaseActivity {
 
     private ActivityFeedbackBinding binding;
 

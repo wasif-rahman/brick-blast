@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Border colour of text fields: teal when focused, soft purple otherwise -->
+<!-- Border colour of text fields: olive when focused, soft grey otherwise -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="@color/teal_accent" android:state_focused="true" />
-    <item android:color="@color/teal_accent" android:state_hovered="true" />
-    <item android:color="#4A43A0" />
+    <item android:color="?attr/bb_highlight" android:state_focused="true" />
+    <item android:color="?attr/bb_highlight" android:state_hovered="true" />
+    <item android:color="?attr/bb_field_idle" />
 </selector>

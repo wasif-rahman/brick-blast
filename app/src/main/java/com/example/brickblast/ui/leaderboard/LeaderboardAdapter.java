@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.example.brickblast.R;
+import com.example.brickblast.utils.ThemeHelper;
 import com.example.brickblast.databinding.ItemLeaderboardBinding;
 import com.example.brickblast.model.UserProfile;
 
@@ -45,18 +46,18 @@ public class LeaderboardAdapter extends RecyclerView.Adapter<LeaderboardAdapter.
 
         b.tvRank.setText(String.valueOf(rank));
         // Gold, silver, bronze for the top 3
-        int rankColor = rank == 1 ? R.color.yellow_accent
-                : rank == 2 ? R.color.text_secondary
-                : rank == 3 ? R.color.orange_accent : R.color.bg_card_stroke;
-        b.tvRank.setTextColor(ContextCompat.getColor(b.getRoot().getContext(), rankColor));
+        int rankAttr = rank == 1 ? R.attr.bb_gold
+                : rank == 2 ? R.attr.bb_text_muted
+                : rank == 3 ? R.attr.bb_warm : R.attr.bb_outline;
+        b.tvRank.setTextColor(ThemeHelper.color(b.getRoot().getContext(), rankAttr));
 
         boolean isMe = p.getUid() != null && p.getUid().equals(myUid);
         String name = p.getNickname() + (isMe ? " " + b.getRoot().getContext().getString(R.string.you) : "");
         b.tvName.setText(name);
         b.tvGames.setText(b.getRoot().getContext().getString(R.string.games_format, p.getGamesPlayed()));
         b.tvBest.setText(String.valueOf(p.getBestScore()));
-        b.card.setStrokeColor(ContextCompat.getColor(b.getRoot().getContext(),
-                isMe ? R.color.teal_accent : R.color.bg_card_stroke));
+        b.card.setStrokeColor(ThemeHelper.color(b.getRoot().getContext(),
+                isMe ? R.attr.bb_accent : R.attr.bb_card_stroke));
 
         // GLIDE: download the online image and show it (cached automatically)
         Glide.with(b.ivAvatar)

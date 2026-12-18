@@ -1,32 +1,177 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- One colour theme for the whole app (Material 3, dark) -->
-    <style name="Theme.BrickBlast" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">@color/purple_primary</item>
-        <item name="colorOnPrimary">@color/text_primary</item>
-        <item name="colorSecondary">@color/teal_accent</item>
-        <item name="colorTertiary">@color/yellow_accent</item>
-        <item name="colorError">@color/coral_accent</item>
-        <item name="android:colorBackground">@color/bg_dark</item>
-        <item name="colorSurface">@color/bg_card</item>
-        <item name="android:statusBarColor">@color/bg_dark</item>
-        <item name="android:navigationBarColor">@color/bg_dark</item>
-        <item name="android:windowBackground">@color/bg_dark</item>
+    <!-- Two base themes (light + dark) hold the shared settings. -->
+    <style name="Base.Theme.BrickBlast" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Material colours point at our palette slots -->
+        <item name="colorPrimary">?attr/bb_accent</item>
+        <item name="colorOnPrimary">?attr/bb_on_accent</item>
+        <item name="colorPrimaryContainer">?attr/bb_accent_soft</item>
+        <item name="colorSecondary">?attr/bb_highlight</item>
+        <item name="colorTertiary">?attr/bb_gold</item>
+        <item name="colorError">?attr/bb_danger</item>
+        <item name="android:colorBackground">?attr/bb_bg</item>
+        <item name="colorSurface">?attr/bb_card</item>
+        <item name="colorSurfaceContainer">?attr/bb_card</item>
+        <item name="colorSurfaceContainerHigh">?attr/bb_card</item>
+        <item name="colorSurfaceContainerHighest">?attr/bb_card</item>
+        <item name="colorOnSurface">?attr/bb_text</item>
+        <item name="colorOnBackground">?attr/bb_text</item>
+        <item name="colorOnSurfaceVariant">?attr/bb_text_muted</item>
+        <item name="colorSecondaryContainer">?attr/bb_accent_soft</item>
+        <item name="colorOnSecondaryContainer">?attr/bb_text</item>
+        <item name="colorOutline">?attr/bb_outline</item>
+        <item name="android:textColorPrimary">?attr/bb_text</item>
+        <item name="android:textColorSecondary">?attr/bb_text_muted</item>
+        <item name="android:textColorHint">?attr/bb_text_muted</item>
+        <item name="android:windowBackground">?attr/bb_bg</item>
+        <item name="android:statusBarColor">?attr/bb_bg</item>
+        <item name="android:navigationBarColor">?attr/bb_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
 
         <!-- One font for the whole app: Poppins -->
         <item name="android:fontFamily">@font/poppins</item>
         <item name="android:textViewStyle">@style/AppTextView</item>
-
-        <!-- Dialogs, chips and other Material surfaces use our card colours -->
-        <item name="colorSurfaceContainerHigh">@color/bg_card</item>
-        <item name="colorSurfaceContainerHighest">@color/bg_card</item>
-        <item name="colorSurfaceContainer">@color/bg_card</item>
-        <item name="colorOnSurface">@color/text_primary</item>
-        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
-        <item name="colorSecondaryContainer">#2E2870</item>
-        <item name="colorOnSecondaryContainer">@color/text_primary</item>
-        <item name="colorOutline">#4A43A0</item>
         <item name="materialAlertDialogTheme">@style/AppDialog</item>
+    </style>
+
+    <style name="Base.Theme.BrickBlast.Dark" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- Material colours point at our palette slots -->
+        <item name="colorPrimary">?attr/bb_accent</item>
+        <item name="colorOnPrimary">?attr/bb_on_accent</item>
+        <item name="colorPrimaryContainer">?attr/bb_accent_soft</item>
+        <item name="colorSecondary">?attr/bb_highlight</item>
+        <item name="colorTertiary">?attr/bb_gold</item>
+        <item name="colorError">?attr/bb_danger</item>
+        <item name="android:colorBackground">?attr/bb_bg</item>
+        <item name="colorSurface">?attr/bb_card</item>
+        <item name="colorSurfaceContainer">?attr/bb_card</item>
+        <item name="colorSurfaceContainerHigh">?attr/bb_card</item>
+        <item name="colorSurfaceContainerHighest">?attr/bb_card</item>
+        <item name="colorOnSurface">?attr/bb_text</item>
+        <item name="colorOnBackground">?attr/bb_text</item>
+        <item name="colorOnSurfaceVariant">?attr/bb_text_muted</item>
+        <item name="colorSecondaryContainer">?attr/bb_accent_soft</item>
+        <item name="colorOnSecondaryContainer">?attr/bb_text</item>
+        <item name="colorOutline">?attr/bb_outline</item>
+        <item name="android:textColorPrimary">?attr/bb_text</item>
+        <item name="android:textColorSecondary">?attr/bb_text_muted</item>
+        <item name="android:textColorHint">?attr/bb_text_muted</item>
+        <item name="android:windowBackground">?attr/bb_bg</item>
+        <item name="android:statusBarColor">?attr/bb_bg</item>
+        <item name="android:navigationBarColor">?attr/bb_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <!-- One font for the whole app: Poppins -->
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="android:textViewStyle">@style/AppTextView</item>
+        <item name="materialAlertDialogTheme">@style/AppDialog</item>
+    </style>
+
+    <!-- The 4 themes the player can pick in Settings (ThemeHelper / BaseActivity apply them). -->
+    <style name="Theme.BrickBlast" parent="Base.Theme.BrickBlast">
+        <!-- Olive (default): light cream with olive green -->
+        <item name="bb_bg">@color/olive_bg</item>
+        <item name="bb_bg_mid">@color/olive_bg_mid</item>
+        <item name="bb_card">@color/olive_card</item>
+        <item name="bb_card_stroke">@color/olive_card_stroke</item>
+        <item name="bb_board">@color/olive_board</item>
+        <item name="bb_accent">@color/olive_accent</item>
+        <item name="bb_accent_dark">@color/olive_accent_dark</item>
+        <item name="bb_accent_soft">@color/olive_accent_soft</item>
+        <item name="bb_highlight">@color/olive_highlight</item>
+        <item name="bb_gold">@color/olive_gold</item>
+        <item name="bb_danger">@color/olive_danger</item>
+        <item name="bb_success">@color/olive_success</item>
+        <item name="bb_warm">@color/olive_warm</item>
+        <item name="bb_text">@color/olive_text</item>
+        <item name="bb_text_muted">@color/olive_text_muted</item>
+        <item name="bb_text_gold">@color/olive_text_gold</item>
+        <item name="bb_on_accent">@color/olive_on_accent</item>
+        <item name="bb_cell_outer">@color/olive_cell_outer</item>
+        <item name="bb_cell_inner">@color/olive_cell_inner</item>
+        <item name="bb_soft_stroke">@color/olive_soft_stroke</item>
+        <item name="bb_outline">@color/olive_outline</item>
+        <item name="bb_field_idle">@color/olive_field_idle</item>
+    </style>
+
+    <style name="Theme.BrickBlast.Sage" parent="Base.Theme.BrickBlast">
+        <!-- Sage: cool misty green -->
+        <item name="bb_bg">@color/sage_bg</item>
+        <item name="bb_bg_mid">@color/sage_bg_mid</item>
+        <item name="bb_card">@color/sage_card</item>
+        <item name="bb_card_stroke">@color/sage_card_stroke</item>
+        <item name="bb_board">@color/sage_board</item>
+        <item name="bb_accent">@color/sage_accent</item>
+        <item name="bb_accent_dark">@color/sage_accent_dark</item>
+        <item name="bb_accent_soft">@color/sage_accent_soft</item>
+        <item name="bb_highlight">@color/sage_highlight</item>
+        <item name="bb_gold">@color/sage_gold</item>
+        <item name="bb_danger">@color/sage_danger</item>
+        <item name="bb_success">@color/sage_success</item>
+        <item name="bb_warm">@color/sage_warm</item>
+        <item name="bb_text">@color/sage_text</item>
+        <item name="bb_text_muted">@color/sage_text_muted</item>
+        <item name="bb_text_gold">@color/sage_text_gold</item>
+        <item name="bb_on_accent">@color/sage_on_accent</item>
+        <item name="bb_cell_outer">@color/sage_cell_outer</item>
+        <item name="bb_cell_inner">@color/sage_cell_inner</item>
+        <item name="bb_soft_stroke">@color/sage_soft_stroke</item>
+        <item name="bb_outline">@color/sage_outline</item>
+        <item name="bb_field_idle">@color/sage_field_idle</item>
+    </style>
+
+    <style name="Theme.BrickBlast.Sand" parent="Base.Theme.BrickBlast">
+        <!-- Sand: warm beige with terracotta -->
+        <item name="bb_bg">@color/sand_bg</item>
+        <item name="bb_bg_mid">@color/sand_bg_mid</item>
+        <item name="bb_card">@color/sand_card</item>
+        <item name="bb_card_stroke">@color/sand_card_stroke</item>
+        <item name="bb_board">@color/sand_board</item>
+        <item name="bb_accent">@color/sand_accent</item>
+        <item name="bb_accent_dark">@color/sand_accent_dark</item>
+        <item name="bb_accent_soft">@color/sand_accent_soft</item>
+        <item name="bb_highlight">@color/sand_highlight</item>
+        <item name="bb_gold">@color/sand_gold</item>
+        <item name="bb_danger">@color/sand_danger</item>
+        <item name="bb_success">@color/sand_success</item>
+        <item name="bb_warm">@color/sand_warm</item>
+        <item name="bb_text">@color/sand_text</item>
+        <item name="bb_text_muted">@color/sand_text_muted</item>
+        <item name="bb_text_gold">@color/sand_text_gold</item>
+        <item name="bb_on_accent">@color/sand_on_accent</item>
+        <item name="bb_cell_outer">@color/sand_cell_outer</item>
+        <item name="bb_cell_inner">@color/sand_cell_inner</item>
+        <item name="bb_soft_stroke">@color/sand_soft_stroke</item>
+        <item name="bb_outline">@color/sand_outline</item>
+        <item name="bb_field_idle">@color/sand_field_idle</item>
+    </style>
+
+    <style name="Theme.BrickBlast.Night" parent="Base.Theme.BrickBlast.Dark">
+        <!-- Night: dark olive for low light -->
+        <item name="bb_bg">@color/night_bg</item>
+        <item name="bb_bg_mid">@color/night_bg_mid</item>
+        <item name="bb_card">@color/night_card</item>
+        <item name="bb_card_stroke">@color/night_card_stroke</item>
+        <item name="bb_board">@color/night_board</item>
+        <item name="bb_accent">@color/night_accent</item>
+        <item name="bb_accent_dark">@color/night_accent_dark</item>
+        <item name="bb_accent_soft">@color/night_accent_soft</item>
+        <item name="bb_highlight">@color/night_highlight</item>
+        <item name="bb_gold">@color/night_gold</item>
+        <item name="bb_danger">@color/night_danger</item>
+        <item name="bb_success">@color/night_success</item>
+        <item name="bb_warm">@color/night_warm</item>
+        <item name="bb_text">@color/night_text</item>
+        <item name="bb_text_muted">@color/night_text_muted</item>
+        <item name="bb_text_gold">@color/night_text_gold</item>
+        <item name="bb_on_accent">@color/night_on_accent</item>
+        <item name="bb_cell_outer">@color/night_cell_outer</item>
+        <item name="bb_cell_inner">@color/night_cell_inner</item>
+        <item name="bb_soft_stroke">@color/night_soft_stroke</item>
+        <item name="bb_outline">@color/night_outline</item>
+        <item name="bb_field_idle">@color/night_field_idle</item>
     </style>
 
     <style name="AppTextView" parent="Widget.AppCompat.TextView">
@@ -34,8 +179,17 @@
     </style>
 
     <style name="AppDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
-        <item name="colorSurfaceContainerHigh">@color/bg_card</item>
+        <item name="colorSurfaceContainerHigh">?attr/bb_card</item>
         <item name="android:fontFamily">@font/poppins</item>
-        <item name="colorPrimary">@color/teal_accent</item>
+        <item name="colorPrimary">?attr/bb_accent</item>
+    </style>
+
+    <!-- Theme picker chips in Settings -->
+    <style name="ThemeChip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipIcon">@drawable/ic_dot</item>
+        <item name="chipIconVisible">true</item>
+        <item name="chipIconSize">16dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="android:textSize">14sp</item>
     </style>
 </resources>

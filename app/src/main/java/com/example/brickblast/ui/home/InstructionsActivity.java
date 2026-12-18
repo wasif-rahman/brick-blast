@@ -5,11 +5,11 @@ import com.example.brickblast.R;
 import android.os.Bundle;
 import android.widget.Button;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.brickblast.ui.BaseActivity;
 
 import com.example.brickblast.utils.InsetsHelper;
 
-public class InstructionsActivity extends AppCompatActivity {
+public class InstructionsActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

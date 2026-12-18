@@ -75,7 +75,7 @@
             android:lineSpacingExtra="4dp"
             android:padding="24dp"
             android:text="@string/empty_history"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/bb_text_muted"
             android:textSize="15sp"
             android:visibility="gone" />
     </FrameLayout>

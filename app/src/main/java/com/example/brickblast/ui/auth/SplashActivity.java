@@ -10,7 +10,7 @@ import android.view.animation.OvershootInterpolator;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.brickblast.ui.BaseActivity;
 
 import com.example.brickblast.R;
 import com.example.brickblast.ui.home.MainActivity;
@@ -23,7 +23,7 @@ import com.google.firebase.auth.FirebaseUser;
  *   - not logged in      -> go to LoginActivity
  */
 @SuppressLint("CustomSplashScreen")
-public class SplashActivity extends AppCompatActivity {
+public class SplashActivity extends BaseActivity {
 
     private static final long SPLASH_DELAY_MS = 1800;
     private final Handler handler = new Handler(Looper.getMainLooper());

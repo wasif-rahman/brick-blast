@@ -50,7 +50,7 @@
                     android:layout_height="20dp"
                     android:contentDescription="@string/high_score_label"
                     android:src="@drawable/ic_trophy"
-                    android:tint="@color/text_gold" />
+                    android:tint="?attr/bb_text_gold" />
 
                 <TextView
                     android:id="@+id/tv_best"
@@ -58,7 +58,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:fontFamily="@font/poppins_extrabold"
-                    android:textColor="@color/text_gold"
+                    android:textColor="?attr/bb_text_gold"
                     android:textSize="18sp"
                     tools:text="1250" />
             </LinearLayout>
@@ -105,7 +105,7 @@
             android:layout_marginTop="12dp"
             android:fontFamily="@font/poppins_extrabold"
             android:text="0"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/bb_text"
             android:textSize="52sp" />
 
         <!-- Streak badge (hidden when there is no streak) -->
@@ -115,7 +115,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:fontFamily="@font/poppins_extrabold"
-            android:textColor="@color/orange_accent"
+            android:textColor="?attr/bb_warm"
             android:textSize="15sp"
             android:visibility="invisible"
             tools:text="STREAK x3"

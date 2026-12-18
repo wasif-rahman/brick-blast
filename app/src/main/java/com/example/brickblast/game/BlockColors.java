@@ -11,13 +11,13 @@ public final class BlockColors {
 
     private static final int[] COLORS = {
             Color.TRANSPARENT,          // 0 = empty square
-            Color.parseColor("#8E7CFF"), // 1 purple
-            Color.parseColor("#3FA9F5"), // 2 blue
-            Color.parseColor("#2ED47A"), // 3 green
-            Color.parseColor("#FF9F43"), // 4 orange
-            Color.parseColor("#FFD43B"), // 5 yellow
-            Color.parseColor("#FF5C8A"), // 6 pink
-            Color.parseColor("#22D3EE")  // 7 cyan
+            Color.parseColor("#8A9A4B"), // 1 olive
+            Color.parseColor("#6F938D"), // 2 dusty teal
+            Color.parseColor("#7FA07A"), // 3 sage
+            Color.parseColor("#C9704F"), // 4 terracotta
+            Color.parseColor("#D6A83E"), // 5 mustard
+            Color.parseColor("#B58C6A"), // 6 clay
+            Color.parseColor("#5E7144")  // 7 moss
     };
 
     private BlockColors() { }   // no objects needed: only static methods

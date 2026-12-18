@@ -1,26 +1,18 @@
-<!-- WAVE UI (Lab 4): two wavy layers drawn as a vector, used at the top of Login / Sign Up -->
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WAVE UI (Lab 4): two wavy layers drawn as a vector, used at the top of Login / Sign Up.
+     The colours come from the current theme. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="360dp"
     android:height="240dp"
     android:viewportWidth="360"
     android:viewportHeight="240">
-    <!-- back wave (lighter) -->
+    <!-- back wave (see-through) -->
     <path
-        android:fillColor="#55B06CFF"
+        android:fillColor="?attr/bb_accent"
+        android:fillAlpha="0.3"
         android:pathData="M0,0H360V200C310,236 250,168 190,196C130,224 70,170 0,206Z" />
-    <!-- front wave (gradient) -->
-    <path android:pathData="M0,0H360V176C300,214 240,150 180,178C120,206 60,152 0,186Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:type="linear"
-                android:startX="0"
-                android:startY="0"
-                android:endX="360"
-                android:endY="200">
-                <item android:offset="0" android:color="#FF7C6CFF" />
-                <item android:offset="1" android:color="#FFFF5C8A" />
-            </gradient>
-        </aapt:attr>
-    </path>
+    <!-- front wave -->
+    <path
+        android:fillColor="?attr/bb_accent"
+        android:pathData="M0,0H360V176C300,214 240,150 180,178C120,206 60,152 0,186Z" />
 </vector>

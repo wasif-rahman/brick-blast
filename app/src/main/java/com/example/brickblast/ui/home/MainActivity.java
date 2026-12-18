@@ -2,7 +2,7 @@ package com.example.brickblast.ui.home;
 
 import android.os.Bundle;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.brickblast.ui.BaseActivity;
 import androidx.fragment.app.Fragment;
 
 import com.example.brickblast.R;
@@ -22,7 +22,7 @@ import androidx.core.view.WindowInsetsCompat;
  * It holds 4 fragments: Home, History, Leaderboard, Profile.
  * Tapping a tab swaps the fragment inside fragment_container using the FragmentManager.
  */
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseActivity {
 
     private ActivityMainBinding binding;
 

@@ -4,7 +4,7 @@
     android:id="@+id/scroll_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_dark"
+    android:background="?attr/bb_bg"
     android:fillViewport="true">
 
     <LinearLayout
@@ -51,7 +51,7 @@
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="8dp"
                 android:text="@string/signup_subtitle"
-                android:textColor="@color/text_secondary"
+                android:textColor="?attr/bb_text_muted"
                 android:textSize="14sp" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -117,7 +117,7 @@
                 android:layout_height="32dp"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="12dp"
-                android:indeterminateTint="@color/teal_accent"
+                android:indeterminateTint="?attr/bb_highlight"
                 android:visibility="gone" />
 
             <TextView
@@ -128,7 +128,7 @@
                 android:layout_marginTop="16dp"
                 android:padding="8dp"
                 android:text="@string/have_account"
-                android:textColor="@color/teal_accent"
+                android:textColor="?attr/bb_highlight"
                 android:textSize="15sp" />
         </LinearLayout>
     </LinearLayout>

@@ -1,5 +1,6 @@
 package com.example.brickblast.ui.game;
 
+import com.example.brickblast.utils.ThemeHelper;
 import com.example.brickblast.R;
 
 import android.animation.ValueAnimator;
@@ -16,7 +17,7 @@ import android.view.animation.OvershootInterpolator;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.brickblast.ui.BaseActivity;
 import androidx.core.content.ContextCompat;
 
 import com.example.brickblast.databinding.ActivityGameBinding;
@@ -44,7 +45,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
  * a little ABOVE it so your finger does not hide it. The board shows a ghost
  * of where it will land. When you lift your finger we place it, or fly it back.
  */
-public class GameActivity extends AppCompatActivity {
+public class GameActivity extends BaseActivity {
 
     // Extras sent to GameOverActivity with putExtra()
     public static final String EXTRA_SCORE = "extra_score";
@@ -403,7 +404,7 @@ public class GameActivity extends AppCompatActivity {
 
     /** "+12" text that floats up from where the piece was placed. */
     private void showPointsPopup(int points, int row, int col) {
-        TextView popup = makeOverlayText("+" + points, 26, Color.WHITE);
+        TextView popup = makeOverlayText("+" + points, 26, ThemeHelper.color(this, R.attr.bb_accent_dark));
         float cellSize = binding.boardView.getCellSize();
         int[] boardPos = new int[2];
         int[] layerPos = new int[2];
@@ -427,16 +428,16 @@ public class GameActivity extends AppCompatActivity {
         int color;
         if (result.isPerfectClear()) {
             text = getString(R.string.perfect_clear);
-            color = ContextCompat.getColor(this, R.color.yellow_accent);
+            color = ThemeHelper.color(this, R.attr.bb_gold);
         } else if (result.getLinesCleared() >= 2) {
             text = getString(R.string.combo_format, result.getLinesCleared());
-            color = ContextCompat.getColor(this, R.color.teal_accent);
+            color = ThemeHelper.color(this, R.attr.bb_highlight);
         } else if (result.getStreak() >= 2) {
             text = getString(R.string.streak_format, result.getStreak());
-            color = ContextCompat.getColor(this, R.color.orange_accent);
+            color = ThemeHelper.color(this, R.attr.bb_warm);
         } else {
             text = getString(R.string.nice);
-            color = ContextCompat.getColor(this, R.color.green_accent);
+            color = ThemeHelper.color(this, R.attr.bb_success);
         }
 
         TextView banner = makeOverlayText(text, 40, color);
@@ -460,7 +461,7 @@ public class GameActivity extends AppCompatActivity {
         tv.setTextColor(color);
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
         tv.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.poppins_extrabold));
-        tv.setShadowLayer(dp(8), 0, dp(2), Color.argb(170, 0, 0, 0));
+        tv.setShadowLayer(dp(6), 0, dp(1), Color.argb(60, 255, 255, 255));
         return tv;
     }
 

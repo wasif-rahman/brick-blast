@@ -30,7 +30,7 @@
             android:id="@+id/tv_email"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="@color/text_secondary"
+            android:textColor="?attr/bb_text_muted"
             android:textSize="14sp" />
 
         <!-- Stats from Firestore (live) -->
@@ -55,7 +55,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_extrabold"
                     android:text="0"
-                    android:textColor="@color/text_gold"
+                    android:textColor="?attr/bb_text_gold"
                     android:textSize="26sp" />
 
                 <TextView
@@ -76,7 +76,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_extrabold"
                     android:text="0"
-                    android:textColor="@color/teal_accent"
+                    android:textColor="?attr/bb_highlight"
                     android:textSize="26sp" />
 
                 <TextView
@@ -131,8 +131,8 @@
             style="@style/MenuRow"
             android:layout_marginTop="12dp"
             android:drawableStart="@drawable/ic_delete"
-            android:drawableTint="@color/coral_accent"
+            android:drawableTint="?attr/bb_danger"
             android:text="@string/delete_account"
-            android:textColor="@color/coral_accent" />
+            android:textColor="?attr/bb_danger" />
     </LinearLayout>
 </ScrollView>

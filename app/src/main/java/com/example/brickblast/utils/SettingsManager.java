@@ -4,7 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 /**
- * Stores the player's settings (sound on/off, vibration on/off) in SharedPreferences,
+ * Stores the player's settings (sound on/off, vibration on/off, colour theme) in SharedPreferences,
  * so they are remembered the next time the app opens.
  */
 public class SettingsManager {
@@ -12,6 +12,7 @@ public class SettingsManager {
     private static final String PREF_NAME = "BrickBlastSettings";
     private static final String KEY_SOUND = "sound_on";
     private static final String KEY_VIBRATION = "vibration_on";
+    private static final String KEY_THEME = "theme";
 
     private final SharedPreferences preferences;
 
@@ -33,5 +34,14 @@ public class SettingsManager {
 
     public void setVibrationOn(boolean on) {
         preferences.edit().putBoolean(KEY_VIBRATION, on).apply();
+    }
+
+    /** Colour theme: "olive" (default), "sage", "sand" or "night" (see ThemeHelper). */
+    public String getTheme() {
+        return preferences.getString(KEY_THEME, ThemeHelper.OLIVE);
+    }
+
+    public void setTheme(String theme) {
+        preferences.edit().putString(KEY_THEME, theme).apply();
     }
 }

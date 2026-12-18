@@ -7,7 +7,7 @@ import android.util.Patterns;
 import android.view.View;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
+import com.example.brickblast.ui.BaseActivity;
 
 import com.example.brickblast.R;
 import com.example.brickblast.data.UserRepository;
@@ -21,7 +21,7 @@ import com.google.firebase.auth.FirebaseAuth;
  * LOGIN (Labs 5 + 11): validates the inputs, then signs in with
  * Firebase Authentication (email + password).
  */
-public class LoginActivity extends AppCompatActivity {
+public class LoginActivity extends BaseActivity {
 
     public static final String EXTRA_NICKNAME = "extra_nickname";
 

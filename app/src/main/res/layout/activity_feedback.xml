@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:text="@string/feedback_subtitle"
-            android:textColor="@color/text_primary"
+            android:textColor="?attr/bb_text"
             android:textSize="18sp" />
 
         <RatingBar
@@ -34,7 +34,7 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="12dp"
             android:numStars="5"
-            android:progressTint="@color/yellow_accent"
+            android:progressTint="?attr/bb_gold"
             android:stepSize="1" />
 
         <com.google.android.material.textfield.TextInputLayout
@@ -66,7 +66,7 @@
             android:layout_height="32dp"
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="12dp"
-            android:indeterminateTint="@color/teal_accent"
+            android:indeterminateTint="?attr/bb_highlight"
             android:visibility="gone" />
     </LinearLayout>
 </ScrollView>

@@ -47,6 +47,6 @@ public class UserProfile {
 
     public static String avatarUrlFor(String seed) {
         String safe = seed == null ? "player" : android.net.Uri.encode(seed);
-        return "https://api.dicebear.com/9.x/bottts/png?size=128&seed=" + safe;
+        return "https://api.dicebear.com/9.x/bottts/png?size=128&baseColor=8a9a4b,7fa07a,6f938d,b8902f,c9704f&backgroundColor=e3e6cf&seed=" + safe;
     }
 }
