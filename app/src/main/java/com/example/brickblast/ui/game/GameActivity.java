@@ -7,6 +7,7 @@ import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -19,6 +20,7 @@ import android.widget.TextView;
 
 import com.example.brickblast.ui.BaseActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.ColorUtils;
 
 import com.example.brickblast.databinding.ActivityGameBinding;
 import com.example.brickblast.game.BlockView;
@@ -404,7 +406,9 @@ public class GameActivity extends BaseActivity {
 
     /** "+12" text that floats up from where the piece was placed. */
     private void showPointsPopup(int points, int row, int col) {
-        TextView popup = makeOverlayText("+" + points, 26, ThemeHelper.color(this, R.attr.bb_accent_dark));
+        // Small label: card-coloured background + normal text colour, so it is readable on any block
+        TextView popup = makeBadge("+" + points, 18,
+                ThemeHelper.color(this, R.attr.bb_card), ThemeHelper.color(this, R.attr.bb_text));
         float cellSize = binding.boardView.getCellSize();
         int[] boardPos = new int[2];
         int[] layerPos = new int[2];
@@ -440,7 +444,8 @@ public class GameActivity extends BaseActivity {
             color = ThemeHelper.color(this, R.attr.bb_success);
         }
 
-        TextView banner = makeOverlayText(text, 40, color);
+        // Solid coloured label with black or white text (whichever is easier to read)
+        TextView banner = makeBadge(text, 30, color, readableTextOn(color));
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER);
         binding.dragLayer.addView(banner, params);
@@ -455,14 +460,31 @@ public class GameActivity extends BaseActivity {
                 .start();
     }
 
-    private TextView makeOverlayText(String text, int sizeSp, int color) {
+    /**
+     * Text inside a rounded "pill" with a solid background. Drawing text straight on the board
+     * was hard to read when the blocks underneath had a similar colour.
+     */
+    private TextView makeBadge(String text, int sizeSp, int backgroundColor, int textColor) {
         TextView tv = new TextView(this);
         tv.setText(text);
-        tv.setTextColor(color);
+        tv.setTextColor(textColor);
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
         tv.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(this, R.font.poppins_extrabold));
-        tv.setShadowLayer(dp(6), 0, dp(1), Color.argb(60, 255, 255, 255));
+        tv.setPadding((int) dp(18), (int) dp(6), (int) dp(18), (int) dp(6));
+
+        GradientDrawable pill = new GradientDrawable();
+        pill.setColor(backgroundColor);
+        pill.setCornerRadius(dp(40));
+        pill.setStroke((int) dp(2), ThemeHelper.color(this, R.attr.bb_card_stroke));
+        tv.setBackground(pill);
+        tv.setElevation(dp(8));       // soft shadow lifts it above the blocks
         return tv;
+    }
+
+    /** Dark text on light colours, white text on dark colours. */
+    private int readableTextOn(int backgroundColor) {
+        return ColorUtils.calculateLuminance(backgroundColor) > 0.4
+                ? Color.parseColor("#1A1D13") : Color.WHITE;
     }
 
     private void triggerGameOver() {
